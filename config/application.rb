@@ -38,5 +38,20 @@ module HomeSharingRails
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Devise's bundled mailer (devise-4.9.4/app/mailers/devise/mailer.rb) is
+    # wrapped in `if defined?(ActionMailer)` and only defines Devise::Mailer
+    # when ActionMailer is loaded. This app does not enable action_mailer
+    # (User only uses database_authenticatable/registerable/rememberable/
+    # validatable), so Zeitwerk eager_load in production fails with
+    # "expected file ... to define constant Devise::Mailer, but didn't".
+    # Ignore the file so eager_load succeeds.
+    initializer "home_sharing.ignore_devise_mailer", before: :set_autoload_paths do
+      devise_spec = Gem.loaded_specs["devise"]
+      if devise_spec && !defined?(ActionMailer)
+        mailer_file = File.join(devise_spec.gem_dir, "app/mailers/devise/mailer.rb")
+        Rails.autoloaders.main.ignore(mailer_file) if File.exist?(mailer_file)
+      end
+    end
   end
 end
