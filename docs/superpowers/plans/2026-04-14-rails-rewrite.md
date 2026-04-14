@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Port the React/TypeScript PoC at `../home_sharing_platform/` to a Rails 7.2 + Hotwire + Tailwind monolith backed by Postgres, deployed to Railway via Docker, with the PoC's demo data seeded.
+**Goal:** Port the React/TypeScript PoC at `../home_sharing_platform/` to a Rails 8.1 + Hotwire + Tailwind monolith backed by Postgres, deployed to Railway via Docker, with the PoC's demo data seeded.
 
 **Architecture:** Rails monolith with namespaced controllers (`Public::*`, `Homeowner::*`, `Guest::*`). Devise without email modules (no SMTP). Invitation is a first-class model — link-based delivery via clipboard. Leaflet map + custom calendar via Stimulus. Two themes (`modern`/`luxury`) toggled via `data-theme` cookie.
 
-**Tech Stack:** Ruby 3.3, Rails 7.2, Postgres 16, Devise, jsbundling-rails (esbuild), tailwindcss-rails, Hotwire (Turbo + Stimulus), Leaflet 1.9, RSpec + FactoryBot, Docker, Railway.
+**Tech Stack:** Ruby 3.4, Rails 8.1, Postgres 16, Devise, jsbundling-rails (esbuild), tailwindcss-rails, Hotwire (Turbo + Stimulus), Leaflet 1.9, RSpec + FactoryBot, Docker, Railway.
 
 **Reference spec:** `docs/superpowers/specs/2026-04-14-rails-rewrite-design.md`
 **Reference PoC:** `../home_sharing_platform/src/` (especially `data/*.ts` for seed data)
@@ -33,8 +33,7 @@ cd /home/vanka/PoC/railway_test
 # Use existing folder by running `rails new .` inside it — repo is already git-initialised with the spec.
 cd home_sharing_rails
 # Install rails into a local bundle if not present
-gem install rails -v '7.2.2' --no-document
-rails new . --database=postgresql --javascript=esbuild --css=tailwind --skip-action-mailer --skip-action-mailbox --skip-action-cable --skip-active-storage --skip-jbuilder --skip-test --skip-keeps --force
+rails new . --database=postgresql --javascript=esbuild --css=tailwind --skip-action-mailer --skip-action-mailbox --skip-action-cable --skip-active-storage --skip-jbuilder --skip-test --skip-keeps --skip-solid --skip-kamal --skip-docker --force
 ```
 
 `--force` lets Rails write into the existing folder alongside the spec.
@@ -44,21 +43,21 @@ rails new . --database=postgresql --javascript=esbuild --css=tailwind --skip-act
 Edit `.ruby-version` (Rails creates it) so it reads `3.3.0` (or your installed patch of 3.3). Edit `Gemfile` top line:
 
 ```ruby
-ruby "~> 3.3"
+ruby "~> 3.4"
 ```
 
 - [ ] **Step 3: Verify the app boots**
 
 ```bash
 bin/rails -v
-# Expected: Rails 7.2.x
+# Expected: Rails 8.1.x
 ```
 
 - [ ] **Step 4: Commit**
 
 ```bash
 git add -A
-git commit -m "chore: scaffold Rails 7.2 app (postgres, esbuild, tailwind)"
+git commit -m "chore: scaffold Rails 8.1 app (postgres, esbuild, tailwind)"
 ```
 
 ---
@@ -2632,7 +2631,7 @@ git commit -m "feat: seed demo data (2 homeowners, 4 guests, 12 props, 9 booking
 ```dockerfile
 # syntax=docker/dockerfile:1
 
-ARG RUBY_VERSION=3.3.0
+ARG RUBY_VERSION=3.4.7
 FROM ruby:${RUBY_VERSION}-slim AS base
 
 ENV BUNDLE_PATH=/bundle \
