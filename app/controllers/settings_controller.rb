@@ -12,6 +12,16 @@ class SettingsController < ApplicationController
     end
   end
 
+  def switch_to_homeowner
+    current_user.update!(homeowner: true)
+    redirect_to homeowner_root_path, notice: "Switched to homeowner."
+  end
+
+  def switch_to_guest
+    current_user.update!(guest: true)
+    redirect_to guest_root_path, notice: "Switched to guest."
+  end
+
   private
 
   def settings_params
