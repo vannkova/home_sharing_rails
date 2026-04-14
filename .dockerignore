@@ -1,0 +1,14 @@
+.git
+node_modules
+tmp
+log
+spec
+storage
+.env*
+.vercel
+docs
+public/packs
+public/packs-test
+.bundle
+/vendor/bundle
+/vendor/node_modules
