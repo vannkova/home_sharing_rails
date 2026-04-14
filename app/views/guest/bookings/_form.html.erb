@@ -1,13 +1,44 @@
-<%= form_with model: booking, url: guest_property_bookings_path(property), class: "mt-2 space-y-3" do |f| %>
+<%
+  input_classes = "w-full px-4 py-2.5 rounded-lg text-sm border focus:outline-none"
+  input_style   = "background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);"
+  label_classes = "block text-sm font-medium mb-1.5"
+  label_style   = "color: var(--text-primary);"
+%>
+
+<%= form_with model: booking, url: guest_property_bookings_path(property), class: "space-y-4" do |f| %>
   <% if booking.errors.any? %>
-    <div class="rounded bg-red-100 p-3 text-red-800"><%= booking.errors.full_messages.to_sentence %></div>
+    <div class="rounded-lg p-3 text-sm" style="background: #fee2e2; color: #991b1b;">
+      <%= booking.errors.full_messages.to_sentence %>
+    </div>
   <% end %>
+
   <div class="grid grid-cols-2 gap-3">
-    <div><%= f.label :check_in %><%= f.date_field :check_in, class: "mt-1 w-full rounded border p-2" %></div>
-    <div><%= f.label :check_out %><%= f.date_field :check_out, class: "mt-1 w-full rounded border p-2" %></div>
+    <div>
+      <%= f.label :check_in, "Check-in", class: label_classes, style: label_style %>
+      <%= f.date_field :check_in, class: input_classes, style: input_style %>
+    </div>
+    <div>
+      <%= f.label :check_out, "Check-out", class: label_classes, style: label_style %>
+      <%= f.date_field :check_out, class: input_classes, style: input_style %>
+    </div>
   </div>
-  <div><%= f.label :guests %><%= f.number_field :guests, min: 1, max: property.max_guests, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><%= f.label :message %><%= f.text_area :message, rows: 3, class: "mt-1 w-full rounded border p-2" %></div>
-  <div class="flex items-center gap-2"><%= f.check_box :waiver_accepted %><%= f.label :waiver_accepted, "I accept the house rules and cancellation policy" %></div>
-  <%= f.submit "Send request", class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+
+  <div>
+    <%= f.label :guests, "Number of Guests", class: label_classes, style: label_style %>
+    <%= f.number_field :guests, min: 1, max: property.max_guests, class: input_classes, style: input_style %>
+  </div>
+
+  <div>
+    <%= f.label :message, "Message", class: label_classes, style: label_style %>
+    <%= f.text_area :message, rows: 3, class: "#{input_classes} resize-none", style: input_style, placeholder: "Looking forward to staying here!" %>
+  </div>
+
+  <label class="flex items-start gap-2 text-sm cursor-pointer" style="color: var(--text-primary);">
+    <%= f.check_box :waiver_accepted, class: "mt-0.5", style: "accent-color: var(--color-accent);" %>
+    <span>I accept the house rules, liability waiver, and cancellation policy.</span>
+  </label>
+
+  <%= f.submit "Send Request",
+      class: "w-full rounded-lg px-5 py-3 text-base font-medium cursor-pointer",
+      style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
 <% end %>

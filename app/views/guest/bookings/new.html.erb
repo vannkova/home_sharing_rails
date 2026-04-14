@@ -1,3 +1,21 @@
 <% property = Property.find(params[:property_id]) %>
-<h1 class="text-2xl font-semibold">Book <%= property.name %></h1>
-<%= render "form", property: property, booking: @booking %>
+
+<div class="max-w-lg mx-auto">
+  <%= link_to guest_property_path(property),
+      class: "inline-flex items-center gap-1 text-sm mb-6",
+      style: "color: var(--text-secondary);" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Back to <%= property.name %>
+  <% end %>
+
+  <h1 class="text-2xl font-bold mb-2" style="color: var(--text-heading); font-family: var(--font-heading);">Request to Book</h1>
+  <p class="text-sm mb-8" style="color: var(--text-secondary);">Send a booking request for <%= property.name %>.</p>
+
+  <div class="rounded-xl border p-6"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <%= render "form", property: property, booking: @booking %>
+  </div>
+</div>

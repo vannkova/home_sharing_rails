@@ -1,15 +1,34 @@
-<h1 class="text-2xl font-semibold">My bookings</h1>
-<div class="mt-6 space-y-3">
+<h1 class="text-2xl font-bold mb-8" style="color: var(--text-heading); font-family: var(--font-heading);">My Stays</h1>
+
+<div class="space-y-3">
   <% @bookings.each do |b| %>
-    <div class="rounded border p-4 flex items-center justify-between" style="border-color: var(--border)">
+    <div class="rounded-xl border p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
       <div>
-        <div class="font-semibold"><%= b.property.name %></div>
-        <div style="color: var(--muted)"><%= b.check_in %> → <%= b.check_out %> · <%= b.status %></div>
+        <p class="font-medium" style="color: var(--text-primary);"><%= b.property.name %></p>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          <%= b.check_in %> to <%= b.check_out %> &middot; <%= b.guests %> guests
+        </p>
       </div>
-      <% unless b.cancelled? || b.declined? %>
-        <%= button_to "Cancel", guest_booking_path(b), method: :patch, data: { turbo_confirm: "Cancel booking?" }, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
-      <% end %>
+      <div class="flex items-center gap-3">
+        <%= render "shared/status_badge", status: b.status %>
+        <% unless b.cancelled? || b.declined? %>
+          <%= button_to "Cancel", guest_booking_path(b), method: :patch,
+              data: { turbo_confirm: "Cancel this booking?" },
+              class: "rounded-lg px-4 py-2 text-sm font-medium border cursor-pointer",
+              style: "border-color: var(--border-default); color: var(--text-primary); background: transparent;" %>
+        <% end %>
+      </div>
     </div>
   <% end %>
-  <% if @bookings.empty? %><p style="color: var(--muted)">Nothing yet.</p><% end %>
+
+  <% if @bookings.empty? %>
+    <div class="rounded-xl border p-12 text-center"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <p class="mb-4" style="color: var(--text-secondary);">Nothing yet.</p>
+      <%= link_to "Explore properties", guest_explore_path,
+          class: "inline-flex rounded-lg px-5 py-2.5 text-sm font-medium",
+          style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+    </div>
+  <% end %>
 </div>
