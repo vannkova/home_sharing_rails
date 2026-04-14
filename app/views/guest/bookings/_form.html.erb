@@ -1,0 +1,13 @@
+<%= form_with model: booking, url: guest_property_bookings_path(property), class: "mt-2 space-y-3" do |f| %>
+  <% if booking.errors.any? %>
+    <div class="rounded bg-red-100 p-3 text-red-800"><%= booking.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <div class="grid grid-cols-2 gap-3">
+    <div><%= f.label :check_in %><%= f.date_field :check_in, class: "mt-1 w-full rounded border p-2" %></div>
+    <div><%= f.label :check_out %><%= f.date_field :check_out, class: "mt-1 w-full rounded border p-2" %></div>
+  </div>
+  <div><%= f.label :guests %><%= f.number_field :guests, min: 1, max: property.max_guests, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :message %><%= f.text_area :message, rows: 3, class: "mt-1 w-full rounded border p-2" %></div>
+  <div class="flex items-center gap-2"><%= f.check_box :waiver_accepted %><%= f.label :waiver_accepted, "I accept the house rules and cancellation policy" %></div>
+  <%= f.submit "Send request", class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+<% end %>

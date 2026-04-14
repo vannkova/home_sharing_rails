@@ -1,0 +1,15 @@
+<h1 class="text-2xl font-semibold">My bookings</h1>
+<div class="mt-6 space-y-3">
+  <% @bookings.each do |b| %>
+    <div class="rounded border p-4 flex items-center justify-between" style="border-color: var(--border)">
+      <div>
+        <div class="font-semibold"><%= b.property.name %></div>
+        <div style="color: var(--muted)"><%= b.check_in %> → <%= b.check_out %> · <%= b.status %></div>
+      </div>
+      <% unless b.cancelled? || b.declined? %>
+        <%= button_to "Cancel", guest_booking_path(b), method: :patch, data: { turbo_confirm: "Cancel booking?" }, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @bookings.empty? %><p style="color: var(--muted)">Nothing yet.</p><% end %>
+</div>

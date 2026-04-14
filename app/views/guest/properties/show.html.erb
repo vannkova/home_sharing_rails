@@ -1,0 +1,17 @@
+<h1 class="text-2xl font-semibold"><%= @property.name %></h1>
+<p style="color: var(--muted)"><%= @property.location %></p>
+<% if @property.image_url.present? %><img src="<%= @property.image_url %>" class="mt-4 h-72 w-full object-cover rounded"><% end %>
+<p class="mt-4"><%= @property.description %></p>
+
+<div class="mt-6 grid grid-cols-2 gap-6">
+  <div>
+    <h2 class="font-semibold">Calendar</h2>
+    <div data-controller="calendar"
+         data-calendar-booked-value="<%= @booked_ranges.to_json %>"
+         class="mt-2"></div>
+  </div>
+  <div>
+    <h2 class="font-semibold">Request this home</h2>
+    <%= render "guest/bookings/form", property: @property, booking: @booking %>
+  </div>
+</div>
