@@ -1,0 +1,36 @@
+<%= form_with model: [:homeowner, property], class: "space-y-4 max-w-2xl" do |f| %>
+  <% if property.errors.any? %>
+    <div class="rounded bg-red-100 p-3 text-red-800">
+      <ul><% property.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <div><%= f.label :name %><%= f.text_field :name, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :location %><%= f.text_field :location, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :property_type, "Type" %><%= f.text_field :property_type, class: "mt-1 w-full rounded border p-2" %></div>
+  <div class="grid grid-cols-3 gap-4">
+    <div><%= f.label :beds %><%= f.number_field :beds, class: "mt-1 w-full rounded border p-2" %></div>
+    <div><%= f.label :baths %><%= f.number_field :baths, class: "mt-1 w-full rounded border p-2" %></div>
+    <div><%= f.label :max_guests, "Max guests" %><%= f.number_field :max_guests, class: "mt-1 w-full rounded border p-2" %></div>
+  </div>
+  <div><%= f.label :image_url, "Image URL" %><%= f.url_field :image_url, class: "mt-1 w-full rounded border p-2" %></div>
+  <div class="grid grid-cols-2 gap-4">
+    <div><%= f.label :lat %><%= f.number_field :lat, step: "any", class: "mt-1 w-full rounded border p-2" %></div>
+    <div><%= f.label :lng %><%= f.number_field :lng, step: "any", class: "mt-1 w-full rounded border p-2" %></div>
+  </div>
+  <div><%= f.label :description %><%= f.text_area :description, rows: 4, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><label>Amenities (comma-separated)
+    <input type="text" name="property[amenities_string]" value="<%= property.amenities.join(', ') %>" class="mt-1 w-full rounded border p-2">
+  </label></div>
+  <div><label>House rules (comma-separated)
+    <input type="text" name="property[house_rules_string]" value="<%= property.house_rules.join(', ') %>" class="mt-1 w-full rounded border p-2">
+  </label></div>
+  <div><label>Departure instructions (comma-separated)
+    <input type="text" name="property[departure_instructions_string]" value="<%= property.departure_instructions.join(', ') %>" class="mt-1 w-full rounded border p-2">
+  </label></div>
+  <div><%= f.label :access_info %><%= f.text_area :access_info, rows: 2, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :wifi_password %><%= f.text_field :wifi_password, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :emergency_contact %><%= f.text_field :emergency_contact, class: "mt-1 w-full rounded border p-2" %></div>
+
+  <%= f.submit class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+<% end %>
