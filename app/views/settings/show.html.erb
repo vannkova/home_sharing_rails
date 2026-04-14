@@ -1,13 +1,108 @@
-<h1 class="text-2xl font-semibold">Settings</h1>
-<%= form_with model: current_user, url: settings_path, method: :patch, class: "mt-4 max-w-xl space-y-4" do |f| %>
-  <% if current_user.errors.any? %>
-    <div class="rounded bg-red-100 p-3 text-red-800"><%= current_user.errors.full_messages.to_sentence %></div>
+<%
+  input_classes = "w-full px-4 py-3 rounded-lg text-sm border focus:outline-none"
+  input_style   = "background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);"
+  label_classes = "block text-sm font-medium mb-1.5"
+  label_style   = "color: var(--text-primary);"
+  initials      = current_user.name.to_s.split.map { |n| n[0] }.join.upcase
+  role_label    = [current_user.homeowner? ? "Homeowner" : nil, current_user.guest? ? "Guest" : nil].compact.join(" · ")
+%>
+
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold mb-8" style="color: var(--text-heading); font-family: var(--font-heading);">Settings</h1>
+
+  <%= form_with model: current_user, url: settings_path, method: :patch, class: "space-y-6" do |f| %>
+    <% if current_user.errors.any? %>
+      <div class="rounded-lg p-4" style="background: #fee2e2; color: #991b1b;">
+        <%= current_user.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <%# Profile %>
+    <div class="rounded-xl border p-6"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <div class="flex items-center gap-3 mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             style="color: var(--color-accent);">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <h2 class="text-lg font-semibold" style="color: var(--text-heading);">Profile</h2>
+      </div>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-semibold"
+             style="background: var(--bg-accent); color: var(--color-accent);">
+          <%= initials.presence || "U" %>
+        </div>
+        <div>
+          <p class="font-medium" style="color: var(--text-primary);"><%= current_user.name %></p>
+          <p class="text-sm capitalize" style="color: var(--text-secondary);"><%= role_label.presence || "Member" %></p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <%= f.label :name, "Full Name", class: label_classes, style: label_style %>
+          <%= f.text_field :name, class: input_classes, style: input_style %>
+        </div>
+        <div>
+          <%= f.label :email, "Email", class: label_classes, style: label_style %>
+          <%= f.email_field :email, class: input_classes, style: input_style %>
+        </div>
+      </div>
+    </div>
+
+    <%# Roles %>
+    <div class="rounded-xl border p-6"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <div class="flex items-center gap-3 mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             style="color: var(--color-accent);">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h2 class="text-lg font-semibold" style="color: var(--text-heading);">Account Roles</h2>
+      </div>
+      <p class="text-sm mb-4" style="color: var(--text-secondary);">
+        Enable one or both roles. Homeowner lets you list properties; Guest lets you accept invitations and request stays.
+      </p>
+      <div class="space-y-3">
+        <label class="flex items-center gap-3 p-3 rounded-lg border cursor-pointer"
+               style="background: var(--bg-page); border-color: var(--border-default);">
+          <%= f.check_box :homeowner, style: "accent-color: var(--color-accent);" %>
+          <div>
+            <p class="text-sm font-medium" style="color: var(--text-primary);">Homeowner</p>
+            <p class="text-xs" style="color: var(--text-secondary);">Manage properties, invite guests, approve bookings.</p>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 p-3 rounded-lg border cursor-pointer"
+               style="background: var(--bg-page); border-color: var(--border-default);">
+          <%= f.check_box :guest, style: "accent-color: var(--color-accent);" %>
+          <div>
+            <p class="text-sm font-medium" style="color: var(--text-primary);">Guest</p>
+            <p class="text-xs" style="color: var(--text-secondary);">Accept invitations, explore properties, book stays.</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <%# Actions %>
+    <div class="flex items-center justify-between">
+      <%= f.submit "Save Changes",
+          class: "rounded-lg px-5 py-2.5 text-sm font-medium cursor-pointer",
+          style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+      <%= button_to destroy_user_session_path, method: :delete,
+          class: "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium",
+          style: "color: #dc2626; background: transparent;" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Log Out
+      <% end %>
+    </div>
   <% end %>
-  <div><%= f.label :name %><%= f.text_field :name, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><%= f.label :email %><%= f.email_field :email, class: "mt-1 w-full rounded border p-2" %></div>
-  <fieldset><legend class="font-semibold">Roles</legend>
-    <label class="mt-1 block"><%= f.check_box :homeowner %> Homeowner</label>
-    <label class="mt-1 block"><%= f.check_box :guest %> Guest</label>
-  </fieldset>
-  <%= f.submit "Save", class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
-<% end %>
+</div>
