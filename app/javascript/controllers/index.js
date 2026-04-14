@@ -10,5 +10,8 @@ application.register("clipboard", ClipboardController)
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
+import MapController from "./map_controller"
+application.register("map", MapController)
+
 import ThemeController from "./theme_controller"
 application.register("theme", ThemeController)

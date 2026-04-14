@@ -1,0 +1,19 @@
+<h1 class="text-2xl font-semibold">Explore</h1>
+
+<div id="property-map"
+     data-controller="map"
+     data-map-properties-value="<%= @markers.to_json %>"
+     class="mt-4 h-[480px] w-full rounded border"
+     style="border-color: var(--border)"></div>
+
+<ul class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+  <% @properties.each do |p| %>
+    <li class="rounded border overflow-hidden" style="border-color: var(--border)">
+      <% if p.image_url.present? %><img src="<%= p.image_url %>" class="h-32 w-full object-cover"><% end %>
+      <div class="p-3">
+        <%= link_to p.name, guest_property_path(p), class: "font-semibold" %>
+        <div class="text-xs" style="color: var(--muted)"><%= p.location %></div>
+      </div>
+    </li>
+  <% end %>
+</ul>
