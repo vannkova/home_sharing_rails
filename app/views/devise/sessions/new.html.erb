@@ -1,0 +1,69 @@
+<div class="min-h-[80vh] flex items-center justify-center px-6 py-16">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold mb-2">Welcome back</h1>
+      <p style="color: var(--text-secondary);">Log in to your account</p>
+    </div>
+
+    <div data-controller="role-tabs"
+         data-role-tabs-homeowner-email-value="sarah@example.com"
+         data-role-tabs-guest-email-value="emma@example.com">
+      <div class="flex mb-8 border-b" style="border-color: var(--border-default);">
+        <% %w[homeowner guest].each_with_index do |role, idx| %>
+          <button type="button"
+                  data-action="click->role-tabs#select"
+                  data-role-tabs-target="tab"
+                  data-role="<%= role %>"
+                  class="role-tab flex-1 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer <%= idx == 0 ? 'active' : '' %>">
+            <%= role.capitalize %>
+          </button>
+        <% end %>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium mb-1.5", style: "color: var(--text-primary);" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email",
+              data: { role_tabs_target: "email" },
+              value: "sarah@example.com",
+              class: "w-full px-4 py-3 border rounded-lg text-sm focus:outline-none",
+              style: "background: var(--bg-input); border-color: var(--border-default); color: var(--text-primary);" %>
+        </div>
+        <div>
+          <%= f.label :password, class: "block text-sm font-medium mb-1.5", style: "color: var(--text-primary);" %>
+          <%= f.password_field :password, autocomplete: "current-password",
+              class: "w-full px-4 py-3 border rounded-lg text-sm focus:outline-none",
+              style: "background: var(--bg-input); border-color: var(--border-default); color: var(--text-primary);" %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="flex items-center gap-2 text-sm" style="color: var(--text-secondary);">
+            <%= f.check_box :remember_me %>
+            <%= f.label :remember_me %>
+          </div>
+        <% end %>
+
+        <%= f.submit "Log In",
+            class: "w-full rounded-lg px-7 py-3 text-base font-medium cursor-pointer",
+            style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+      <% end %>
+
+      <p class="text-center text-sm mt-6" style="color: var(--text-secondary);">
+        Don't have an account?
+        <%= link_to "Sign up", new_registration_path(resource_name),
+            class: "font-medium", style: "color: var(--color-accent);" %>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .role-tab {
+    border-color: transparent;
+    color: var(--text-secondary);
+  }
+  .role-tab.active {
+    border-color: var(--color-accent);
+    color: var(--text-primary);
+  }
+</style>

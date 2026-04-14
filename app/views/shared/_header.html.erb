@@ -1,19 +1,47 @@
-<header class="flex items-center justify-between border-b p-4" style="border-color: var(--border)">
-  <%= link_to "Home Sharing", root_path, class: "text-xl font-semibold" %>
-  <nav class="flex items-center gap-4 text-sm">
-    <%= link_to "How it works", how_it_works_path %>
-    <%= link_to "Pricing", pricing_path %>
-    <%= link_to "About", about_path %>
-    <button data-controller="theme" data-action="click->theme#toggle"
-            class="rounded border px-3 py-1" style="border-color: var(--border)">
-      Theme
-    </button>
-    <% if user_signed_in? %>
-      <%= link_to "Dashboard", current_user.homeowner? ? homeowner_root_path : guest_root_path %>
-      <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
-    <% else %>
-      <%= link_to "Sign in", new_user_session_path %>
-      <%= link_to "Sign up", new_user_registration_path, class: "rounded bg-[color:var(--accent)] px-3 py-1 text-[color:var(--accent-fg)]" %>
-    <% end %>
-  </nav>
-</header>
+<nav class="sticky top-0 z-50 backdrop-blur-md border-b"
+     style="background: color-mix(in srgb, var(--bg-page) 90%, transparent); border-color: var(--border-default);">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <%= link_to "HomeCircle", root_path,
+        class: "text-xl font-bold tracking-tight",
+        style: "color: var(--text-heading); font-family: var(--font-heading);" %>
+
+    <div class="hidden md:flex items-center gap-8">
+      <% nav_links = [
+        [how_it_works_path, "How It Works"],
+        [pricing_path, "Pricing"],
+        [concierge_path, "Concierge"],
+        [about_path, "About"]
+      ] %>
+      <% nav_links.each do |path, label| %>
+        <%= link_to label, path,
+            class: "text-sm transition-colors hover:opacity-80",
+            style: "color: #{request.path == path ? 'var(--text-primary)' : 'var(--text-secondary)'}; font-weight: #{request.path == path ? 500 : 400};" %>
+      <% end %>
+
+      <button data-controller="theme" data-action="click->theme#toggle"
+              class="p-2 rounded-lg cursor-pointer transition-colors"
+              style="color: var(--text-secondary);"
+              title="Switch theme">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l4 6-10 13L2 9Z"/>
+          <path d="M11 3 8 9l4 13 4-13-3-6"/>
+          <path d="M2 9h20"/>
+        </svg>
+      </button>
+
+      <% if user_signed_in? %>
+        <%= link_to "Dashboard", (current_user.homeowner? ? homeowner_root_path : guest_root_path),
+            class: "inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium",
+            style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete,
+            class: "text-sm",
+            style: "color: var(--text-secondary);",
+            form: { class: "inline" } %>
+      <% else %>
+        <%= link_to "Log In", new_user_session_path,
+            class: "inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium",
+            style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+      <% end %>
+    </div>
+  </div>
+</nav>

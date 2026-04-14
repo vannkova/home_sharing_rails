@@ -1,17 +1,28 @@
 <!DOCTYPE html>
 <html data-theme="<%= current_theme %>">
   <head>
-    <title>Home Sharing</title>
+    <title>HomeCircle</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag if respond_to?(:csp_meta_tag) %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", defer: true %>
   </head>
   <body class="min-h-screen">
     <%= render "shared/header" %>
-    <main class="mx-auto max-w-6xl p-6">
-      <% if notice %><p class="mb-4 rounded bg-green-100 p-3 text-green-800"><%= notice %></p><% end %>
-      <% if alert %><p class="mb-4 rounded bg-red-100 p-3 text-red-800"><%= alert %></p><% end %>
+    <main>
+      <% if notice %>
+        <div class="max-w-7xl mx-auto px-6 pt-4">
+          <p class="rounded-lg p-3 text-sm" style="background: var(--bg-accent); color: var(--text-on-accent);"><%= notice %></p>
+        </div>
+      <% end %>
+      <% if alert %>
+        <div class="max-w-7xl mx-auto px-6 pt-4">
+          <p class="rounded-lg p-3 text-sm" style="background: #fee2e2; color: #991b1b;"><%= alert %></p>
+        </div>
+      <% end %>
       <%= yield %>
     </main>
     <%= render "shared/footer" %>

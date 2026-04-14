@@ -1,32 +1,155 @@
-<section class="py-24 text-center max-w-4xl mx-auto px-6">
-  <h1 class="text-5xl font-semibold tracking-tight">Share your home. On your terms.</h1>
-  <p class="mt-6 text-lg" style="color: var(--muted)">
-    A private platform for homeowners who share their homes with people they trust. No public listings, no strangers — just a better way to share your home with your circle.
-  </p>
-  <div class="mt-8 flex justify-center gap-3">
-    <%= link_to "Get started", new_user_registration_path, class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
-    <%= link_to "How it works", how_it_works_path, class: "rounded border px-4 py-2", style: "border-color: var(--border)" %>
+<%# Hero %>
+<section class="max-w-7xl mx-auto px-6 py-24 md:py-32">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <div>
+      <h1 class="text-5xl md:text-6xl font-bold leading-[1.1] tracking-tight mb-6">
+        Share Your Home.<br>On Your Terms.
+      </h1>
+      <p class="text-lg mb-10 max-w-md" style="color: var(--text-secondary);">
+        A private platform for homeowners who share their homes with people they trust.
+      </p>
+      <div class="flex gap-4 flex-wrap">
+        <%= link_to "Get Started", new_user_registration_path,
+            class: "inline-flex items-center rounded-lg px-7 py-3 text-base font-medium transition-colors",
+            style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+        <%= link_to "I Have an Invitation", invitation_path(token: "inv-abc123"),
+            class: "inline-flex items-center rounded-lg border px-7 py-3 text-base font-medium transition-colors",
+            style: "border-color: var(--border-default); color: var(--text-primary); background: transparent;" %>
+      </div>
+    </div>
+    <div class="h-[400px] md:h-[500px] rounded-2xl overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop"
+           alt="Beautiful home"
+           class="w-full h-full object-cover">
+    </div>
   </div>
 </section>
 
-<section class="py-16 max-w-5xl mx-auto px-6">
-  <h2 class="text-3xl font-semibold text-center mb-10">Built for Trust</h2>
-  <div class="grid sm:grid-cols-2 gap-6">
-    <div class="p-6 rounded border" style="border-color: var(--border)">
-      <h3 class="font-semibold mb-2">Private &amp; invitation-only</h3>
-      <p style="color: var(--muted)">Only people you personally invite can access your home.</p>
+<%# Built for Trust %>
+<section class="py-24" style="background: var(--bg-surface);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold mb-4">Built for Trust</h2>
+      <p class="text-lg max-w-xl mx-auto" style="color: var(--text-secondary);">
+        Not a marketplace. Not for strangers. Just a better way to share your home with your circle.
+      </p>
     </div>
-    <div class="p-6 rounded border" style="border-color: var(--border)">
-      <h3 class="font-semibold mb-2">You control everything</h3>
-      <p style="color: var(--muted)">Set your rules, choose your guests, manage availability.</p>
-    </div>
-    <div class="p-6 rounded border" style="border-color: var(--border)">
-      <h3 class="font-semibold mb-2">Not a marketplace</h3>
-      <p style="color: var(--muted)">A personal management tool for homes you already share.</p>
-    </div>
-    <div class="p-6 rounded border" style="border-color: var(--border)">
-      <h3 class="font-semibold mb-2">One place for everything</h3>
-      <p style="color: var(--muted)">Set up once. No more repeating house rules or access codes.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <% features = [
+        {
+          title: "Private & Invitation-Only",
+          desc: "No public listings. No strangers. Only people you personally invite can access your home.",
+          icon: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+        },
+        {
+          title: "You Control Everything",
+          desc: "Set your rules, choose your guests, manage availability. Complete control, always.",
+          icon: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>'
+        },
+        {
+          title: "No Marketplace",
+          desc: "This isn't a rental platform. It's a personal management tool for homes you already share.",
+          icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+        },
+        {
+          title: "One Place for Everything",
+          desc: "Set up once. No more repeating house rules, access codes, or emergency contacts.",
+          icon: '<rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>'
+        }
+      ] %>
+      <% features.each do |f| %>
+        <div class="text-center p-6">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl flex items-center justify-center"
+               style="background: var(--bg-accent);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 style="color: var(--color-accent);">
+              <%= f[:icon].html_safe %>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2"><%= f[:title] %></h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);"><%= f[:desc] %></p>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>
+
+<%# Who It's For %>
+<section class="max-w-7xl mx-auto px-6 py-24"
+         data-controller="who-for">
+  <div class="text-center mb-12">
+    <h2 class="text-4xl font-bold mb-4">Who It's For</h2>
+  </div>
+  <div class="flex justify-center gap-1 mb-12 border-b" style="border-color: var(--border-default);">
+    <% %w[homeowner guest].each_with_index do |role, idx| %>
+      <button type="button"
+              data-action="click->who-for#select"
+              data-who-for-target="tab"
+              data-role="<%= role %>"
+              class="who-for-tab px-6 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer <%= idx == 0 ? 'active' : '' %>">
+        For <%= role == "homeowner" ? "Homeowners" : "Guests" %>
+      </button>
+    <% end %>
+  </div>
+
+  <% homeowner_steps = [
+    { n: 1, title: "Set Up Once", desc: "Add your home details, rules, access instructions, and emergency contacts one time." },
+    { n: 2, title: "Invite Your Circle", desc: "Choose who can access your home. Set individual terms for each guest." },
+    { n: 3, title: "Approve Stays", desc: "Guests request dates. You approve or decline. Always in control." },
+    { n: 4, title: "Everything Runs Smoothly", desc: "Guests have all information they need. No repeated questions." }
+  ] %>
+  <% guest_steps = [
+    { n: 1, title: "Receive Your Invitation", desc: "A homeowner you know sends you an email invitation. Click the link to get started — completely free." },
+    { n: 2, title: "See Everything in One Place", desc: "View house rules, access instructions, parking details, WiFi passwords, and emergency contacts." },
+    { n: 3, title: "Request Dates", desc: "Select your desired dates. Submit your request. The homeowner reviews and responds." },
+    { n: 4, title: "Enjoy Your Stay", desc: "Access all property details before and during your stay. Message the homeowner if needed." }
+  ] %>
+
+  <div data-who-for-target="panel" data-role="homeowner">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <% homeowner_steps.each do |s| %>
+        <div>
+          <div class="w-10 h-10 rounded-full text-white flex items-center justify-center text-sm font-semibold mb-4"
+               style="background: var(--color-accent); color: #ffffff;">
+            <%= s[:n] %>
+          </div>
+          <h3 class="text-lg font-semibold mb-2"><%= s[:title] %></h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);"><%= s[:desc] %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div data-who-for-target="panel" data-role="guest" class="hidden">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <% guest_steps.each do |s| %>
+        <div>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold mb-4"
+               style="background: var(--color-accent); color: #ffffff;">
+            <%= s[:n] %>
+          </div>
+          <h3 class="text-lg font-semibold mb-2"><%= s[:title] %></h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);"><%= s[:desc] %></p>
+        </div>
+      <% end %>
+    </div>
+    <div class="mt-12 p-8 rounded-xl text-center" style="background: var(--bg-accent);">
+      <h3 class="text-xl font-semibold mb-2">Always Free for Guests</h3>
+      <p class="text-sm" style="color: var(--text-secondary);">
+        Guests never pay to use the platform. Some homeowners may request optional fees, but platform access is always free.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who-for-tab {
+    border-color: transparent;
+    color: var(--text-secondary);
+  }
+  .who-for-tab.active {
+    border-color: var(--color-accent);
+    color: var(--text-primary);
+  }
+</style>

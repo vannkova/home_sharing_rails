@@ -16,5 +16,14 @@ application.register("hello", HelloController)
 import MapController from "./map_controller"
 application.register("map", MapController)
 
+import RoleTabsController from "./role_tabs_controller"
+application.register("role-tabs", RoleTabsController)
+
+import SignupRoleController from "./signup_role_controller"
+application.register("signup-role", SignupRoleController)
+
 import ThemeController from "./theme_controller"
 application.register("theme", ThemeController)
+
+import WhoForController from "./who_for_controller"
+application.register("who-for", WhoForController)

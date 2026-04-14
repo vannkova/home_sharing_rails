@@ -1,18 +1,35 @@
-<aside class="min-h-screen w-56 border-r p-4" style="border-color: var(--border)">
-  <%= link_to "Home Sharing", root_path, class: "block text-lg font-semibold mb-6" %>
+<aside class="min-h-screen w-60 border-r p-6"
+       style="background: var(--bg-sidebar); border-color: var(--border-sidebar);">
+  <%= link_to "HomeCircle", root_path,
+      class: "block text-xl font-bold tracking-tight mb-8",
+      style: "color: var(--logo-color); font-family: var(--font-heading);" %>
+
+  <% active = ->(path) { request.path == path } %>
+  <% item_class = ->(path) {
+       base = "block rounded-lg px-3 py-2 text-sm transition"
+       base + (active.call(path) ? " font-medium" : "")
+     } %>
+  <% item_style = ->(path) {
+       if active.call(path)
+         "background: var(--sidebar-active-bg); color: var(--text-sidebar-active);"
+       else
+         "color: var(--text-sidebar);"
+       end
+     } %>
+
   <% if current_user&.homeowner? && request.path.start_with?("/dashboard") %>
-    <nav class="space-y-2 text-sm">
-      <%= link_to "Overview",   homeowner_root_path,           class: "block" %>
-      <%= link_to "Properties", homeowner_properties_path,     class: "block" %>
-      <%= link_to "Bookings",   homeowner_bookings_path,       class: "block" %>
-      <%= link_to "Settings", settings_path, class: "block" %>
+    <nav class="space-y-1">
+      <%= link_to "Overview",   homeowner_root_path,       class: item_class.call(homeowner_root_path),       style: item_style.call(homeowner_root_path) %>
+      <%= link_to "Properties", homeowner_properties_path, class: item_class.call(homeowner_properties_path), style: item_style.call(homeowner_properties_path) %>
+      <%= link_to "Bookings",   homeowner_bookings_path,   class: item_class.call(homeowner_bookings_path),   style: item_style.call(homeowner_bookings_path) %>
+      <%= link_to "Settings",   settings_path,             class: item_class.call(settings_path),             style: item_style.call(settings_path) %>
     </nav>
   <% elsif current_user&.guest? && request.path.start_with?("/guest") %>
-    <nav class="space-y-2 text-sm">
-      <%= link_to "Overview", guest_root_path,           class: "block" %>
-      <%= link_to "Explore",  guest_explore_path,        class: "block" %>
-      <%= link_to "Bookings", guest_bookings_path,       class: "block" %>
-      <%= link_to "Settings", settings_path, class: "block" %>
+    <nav class="space-y-1">
+      <%= link_to "Overview", guest_root_path,     class: item_class.call(guest_root_path),     style: item_style.call(guest_root_path) %>
+      <%= link_to "Explore",  guest_explore_path,  class: item_class.call(guest_explore_path),  style: item_style.call(guest_explore_path) %>
+      <%= link_to "Bookings", guest_bookings_path, class: item_class.call(guest_bookings_path), style: item_style.call(guest_bookings_path) %>
+      <%= link_to "Settings", settings_path,       class: item_class.call(settings_path),       style: item_style.call(settings_path) %>
     </nav>
   <% end %>
 </aside>

@@ -1,5 +1,11 @@
-<footer class="mt-12 border-t p-6 text-center text-sm" style="border-color: var(--border); color: var(--muted)">
-  <%= link_to "Concierge", concierge_path, class: "mx-2" %>
-  <%= link_to "Cancellation policy", cancellation_policy_path, class: "mx-2" %>
-  <p class="mt-2">© <%= Date.current.year %> Home Sharing</p>
+<footer class="mt-24 py-12 border-t" style="border-color: var(--border-default);">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="text-sm" style="color: var(--text-secondary);">
+      &copy; <%= Date.current.year %> HomeCircle. A private home-sharing platform.
+    </div>
+    <div class="flex gap-6 text-sm">
+      <%= link_to "Concierge", concierge_path, style: "color: var(--text-secondary);" %>
+      <%= link_to "Cancellation policy", cancellation_policy_path, style: "color: var(--text-secondary);" %>
+    </div>
+  </div>
 </footer>

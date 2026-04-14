@@ -1,0 +1,88 @@
+<div class="min-h-[80vh] flex items-center justify-center px-6 py-16">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold mb-2">Create your account</h1>
+      <p style="color: var(--text-secondary);">Start managing your home-sharing today</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name),
+                 html: { class: "space-y-5", data: { controller: "signup-role" } }) do |f| %>
+      <% if resource.errors.any? %>
+        <div class="rounded-lg p-3 text-sm" style="background: #fee2e2; color: #991b1b;">
+          <%= resource.errors.full_messages.to_sentence %>
+        </div>
+      <% end %>
+
+      <div>
+        <%= f.label :name, class: "block text-sm font-medium mb-1.5", style: "color: var(--text-primary);" %>
+        <%= f.text_field :name, autofocus: true, autocomplete: "name",
+            class: "w-full px-4 py-3 border rounded-lg text-sm focus:outline-none",
+            style: "background: var(--bg-input); border-color: var(--border-default); color: var(--text-primary);" %>
+      </div>
+
+      <div>
+        <%= f.label :email, class: "block text-sm font-medium mb-1.5", style: "color: var(--text-primary);" %>
+        <%= f.email_field :email, autocomplete: "email",
+            class: "w-full px-4 py-3 border rounded-lg text-sm focus:outline-none",
+            style: "background: var(--bg-input); border-color: var(--border-default); color: var(--text-primary);" %>
+      </div>
+
+      <div>
+        <%= f.label :password, class: "block text-sm font-medium mb-1.5", style: "color: var(--text-primary);" %>
+        <%= f.password_field :password, autocomplete: "new-password", minlength: @minimum_password_length,
+            class: "w-full px-4 py-3 border rounded-lg text-sm focus:outline-none",
+            style: "background: var(--bg-input); border-color: var(--border-default); color: var(--text-primary);" %>
+        <% if @minimum_password_length %>
+          <p class="mt-1 text-xs" style="color: var(--text-secondary);">
+            <%= @minimum_password_length %> characters minimum
+          </p>
+        <% end %>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">I want to…</label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="relative cursor-pointer">
+            <input type="radio" name="role_choice" value="homeowner" class="peer sr-only" checked
+                   data-action="change->signup-role#update">
+            <div class="role-card rounded-lg border p-4 text-center text-sm font-medium transition"
+                 style="border-color: var(--border-default);">
+              Host properties
+            </div>
+          </label>
+          <label class="relative cursor-pointer">
+            <input type="radio" name="role_choice" value="guest" class="peer sr-only"
+                   data-action="change->signup-role#update">
+            <div class="role-card rounded-lg border p-4 text-center text-sm font-medium transition"
+                 style="border-color: var(--border-default);">
+              Book stays
+            </div>
+          </label>
+        </div>
+        <p class="mt-2 text-xs" style="color: var(--text-secondary);">
+          You can enable both in settings later.
+        </p>
+        <%= f.hidden_field :homeowner, value: "1", data: { signup_role_target: "homeowner" } %>
+        <%= f.hidden_field :guest, value: "0", data: { signup_role_target: "guest" } %>
+      </div>
+
+      <%= f.submit "Create Account",
+          class: "w-full rounded-lg px-7 py-3 text-base font-medium cursor-pointer",
+          style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+    <% end %>
+
+    <p class="text-center text-sm mt-6" style="color: var(--text-secondary);">
+      Already have an account?
+      <%= link_to "Log in", new_session_path(resource_name),
+          class: "font-medium", style: "color: var(--color-accent);" %>
+    </p>
+  </div>
+</div>
+
+<style>
+  label:has(input[type="radio"]:checked) .role-card {
+    border-color: var(--color-accent);
+    background: var(--bg-accent);
+    color: var(--text-on-accent);
+  }
+</style>

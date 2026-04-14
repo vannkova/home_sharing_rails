@@ -6,27 +6,75 @@
 @source "../../controllers/**/*.rb";
 @source "../../javascript/**/*.js";
 
+:root,
 :root[data-theme="modern"] {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --fg: #0f172a;
-  --muted: #64748b;
-  --accent: #2563eb;
-  --accent-fg: #ffffff;
-  --border: #e2e8f0;
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-topbar: #ffffff;
+  --bg-card-hover: #f9fafb;
+  --bg-accent: #eef2ff;
+  --bg-input: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --text-heading: #1a1a1a;
+  --text-sidebar: #6b7280;
+  --text-sidebar-active: #4f46e5;
+  --text-on-accent: #4f46e5;
+  --border-default: #e5e7eb;
+  --border-sidebar: #f3f4f6;
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-light: #eef2ff;
+  --color-btn-primary-bg: #1a1a1a;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-hover: #333333;
+  --sidebar-active-bg: #eef2ff;
+  --logo-color: #1a1a1a;
+  --grain-opacity: 0;
+  --gold: #c9a96e;
 }
 
 :root[data-theme="luxury"] {
-  --bg: #0b0b0d;
-  --surface: #141418;
-  --fg: #f5ecd7;
-  --muted: #9a8f74;
-  --accent: #c9a24b;
-  --accent-fg: #1a1410;
-  --border: #2a2620;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Outfit', sans-serif;
+  --bg-page: #faf7f2;
+  --bg-surface: #fffdf9;
+  --bg-sidebar: #0f1623;
+  --bg-topbar: #fffdf9;
+  --bg-card-hover: #f5f0e8;
+  --bg-accent: rgba(201, 169, 110, 0.1);
+  --bg-input: #fffdf9;
+  --text-primary: #2c2c2c;
+  --text-secondary: #7a7568;
+  --text-heading: #0f1623;
+  --text-sidebar: rgba(255, 255, 255, 0.5);
+  --text-sidebar-active: #c9a96e;
+  --text-on-accent: #c9a96e;
+  --border-default: #e8e0d4;
+  --border-sidebar: rgba(255, 255, 255, 0.08);
+  --color-accent: #c9a96e;
+  --color-accent-hover: #b8943d;
+  --color-accent-light: rgba(201, 169, 110, 0.1);
+  --color-btn-primary-bg: #0f1623;
+  --color-btn-primary-text: #faf7f2;
+  --color-btn-primary-hover: #1a2332;
+  --sidebar-active-bg: rgba(201, 169, 110, 0.1);
+  --logo-color: #ffffff;
+  --grain-opacity: 0.03;
+  --gold: #c9a96e;
 }
 
 @layer base {
-  html, body { background: var(--bg); color: var(--fg); }
-  a { color: var(--accent); }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-heading);
+  }
 }
