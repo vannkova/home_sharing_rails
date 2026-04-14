@@ -8,6 +8,23 @@ Rails.application.routes.draw do
   get "/concierge",           to: "public/pages#concierge",           as: :concierge
   get "/cancellation-policy", to: "public/pages#cancellation_policy", as: :cancellation_policy
 
+  namespace :homeowner, path: "dashboard" do
+    root "dashboard#index"
+    resources :properties do
+      resources :invitations, only: [:new, :create]
+    end
+    resources :bookings, only: [:index] do
+      member do
+        patch :confirm
+        patch :decline
+      end
+    end
+    resources :invitations, only: [:update]   # revoke
+  end
+
+  # Temporary placeholder — will be properly implemented in Phase 7
+  get "/invitations/:token", to: "public/pages#landing", as: :invitation
+
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
