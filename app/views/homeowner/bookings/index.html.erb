@@ -1,0 +1,5 @@
+<h1 class="text-2xl font-semibold">Bookings</h1>
+<div class="mt-6 space-y-3">
+  <% @bookings.each do |b| %><%= render "row", booking: b %><% end %>
+  <% if @bookings.empty? %><p style="color: var(--muted)">No bookings yet.</p><% end %>
+</div>

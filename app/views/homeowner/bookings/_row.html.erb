@@ -1,0 +1,14 @@
+<div id="<%= dom_id(booking) %>" class="rounded border p-4 flex items-center justify-between" style="border-color: var(--border)">
+  <div>
+    <div class="font-semibold"><%= booking.property.name %></div>
+    <div style="color: var(--muted)"><%= booking.guest.name %> · <%= booking.check_in %> → <%= booking.check_out %> · <%= booking.guests %> guests</div>
+    <div class="text-xs uppercase tracking-wider"><%= booking.status %></div>
+    <% if booking.message.present? %><p class="mt-2 text-sm"><%= booking.message %></p><% end %>
+  </div>
+  <% if booking.pending? %>
+    <div class="flex gap-2">
+      <%= button_to "Confirm", confirm_homeowner_booking_path(booking), method: :patch, class: "rounded bg-[color:var(--accent)] px-3 py-1 text-[color:var(--accent-fg)]" %>
+      <%= button_to "Decline", decline_homeowner_booking_path(booking), method: :patch, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
+    </div>
+  <% end %>
+</div>
