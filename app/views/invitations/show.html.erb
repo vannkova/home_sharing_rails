@@ -1,13 +1,65 @@
-<section class="mx-auto max-w-xl rounded border p-6" style="border-color: var(--border)">
-  <h1 class="text-2xl font-semibold">You've been invited</h1>
-  <p class="mt-2" style="color: var(--muted)"><%= @invitation.inviter.name %> is inviting you to stay at <strong><%= @invitation.property.name %></strong> in <%= @invitation.property.location %>.</p>
-  <% if @invitation.message.present? %><blockquote class="mt-4 border-l-4 pl-4"><%= @invitation.message %></blockquote><% end %>
-  <%= form_with url: accept_invitation_path(@invitation.token), method: :post, class: "mt-6 space-y-3" do %>
-    <div class="grid grid-cols-2 gap-3">
-      <label>Check-in <input type="date" name="check_in" value="<%= @invitation.from_date %>" class="mt-1 w-full rounded border p-2"></label>
-      <label>Check-out <input type="date" name="check_out" value="<%= @invitation.to_date %>" class="mt-1 w-full rounded border p-2"></label>
+<section class="min-h-[80vh] flex items-center justify-center px-6 py-16">
+  <div class="w-full max-w-lg text-center">
+    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center"
+         style="background: var(--bg-accent);">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           style="color: var(--color-accent);">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
     </div>
-    <label class="block">Guests <input type="number" name="guests" min="1" max="<%= @invitation.property.max_guests %>" value="1" class="mt-1 w-full rounded border p-2"></label>
-    <button class="rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]">Accept and book</button>
-  <% end %>
+    <h1 class="text-3xl font-bold mb-4" style="color: var(--text-heading); font-family: var(--font-heading);">You've Been Invited!</h1>
+    <p class="mb-8" style="color: var(--text-secondary);">
+      <%= @invitation.inviter.name %> has invited you to stay at <strong style="color: var(--text-primary);"><%= @invitation.property.name %></strong> on HomeCircle.
+    </p>
+
+    <% if @invitation.message.present? %>
+      <div class="p-6 rounded-xl mb-8 text-left" style="background: var(--bg-accent);">
+        <p class="text-sm mb-1" style="color: var(--text-secondary);">Personal message:</p>
+        <p class="text-sm italic" style="color: var(--text-primary);">"<%= @invitation.message %>"</p>
+      </div>
+    <% end %>
+
+    <div class="p-5 rounded-xl border mb-8"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <h3 class="font-semibold mb-2" style="color: var(--text-heading);">What is HomeCircle?</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        A private platform that helps homeowners manage their homes when sharing with friends and family. It's not a marketplace — there are no public listings, no strangers, and no booking fees.
+      </p>
+    </div>
+
+    <div class="p-4 border rounded-lg mb-8"
+         style="background: #ecfdf5; border-color: #a7f3d0;">
+      <p class="text-sm font-medium" style="color: #047857;">Always Free for Guests</p>
+    </div>
+
+    <%= form_with url: accept_invitation_path(@invitation.token), method: :post, class: "space-y-4 text-left" do %>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Check-in</label>
+          <input type="date" name="check_in" value="<%= @invitation.from_date %>"
+                 class="w-full px-4 py-3 rounded-lg text-sm border"
+                 style="background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Check-out</label>
+          <input type="date" name="check_out" value="<%= @invitation.to_date %>"
+                 class="w-full px-4 py-3 rounded-lg text-sm border"
+                 style="background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Guests</label>
+        <input type="number" name="guests" min="1" max="<%= @invitation.property.max_guests %>" value="1"
+               class="w-full px-4 py-3 rounded-lg text-sm border"
+               style="background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);">
+      </div>
+      <button type="submit"
+              class="w-full rounded-lg px-5 py-3 text-base font-medium"
+              style="background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);">
+        Accept &amp; Confirm Stay
+      </button>
+    <% end %>
+  </div>
 </section>
