@@ -1,24 +1,48 @@
-# README
+# Home Sharing (Rails)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails port of the React PoC in `../home_sharing_platform/`. Hotwire + Stimulus + Tailwind + Postgres.
 
-Things you may want to cover:
+## Local dev
 
-* Ruby version
+```bash
+bundle install
+yarn install
+bin/rails db:prepare
+bin/rails db:seed
+bin/dev                # starts rails + esbuild + tailwind watchers
+```
 
-* System dependencies
+Then open http://localhost:3000.
 
-* Configuration
+## Demo accounts (password: `password123`)
 
-* Database creation
+Homeowners:
+- `sarah@example.com`
+- `james@example.com`
 
-* Database initialization
+Guests:
+- `emma@example.com`
+- `michael@example.com`
+- `lisa@example.com`
+- `david@example.com`
 
-* How to run the test suite
+## Demo invitation URLs
 
-* Services (job queues, cache servers, search engines, etc.)
+- `/invitations/inv-abc123` (Mountain Cabin, Sarah → Emma)
+- `/invitations/inv-def456` (Beach House, Sarah → Michael)
+- `/invitations/inv-ghi789` (City Apartment, James → Lisa)
 
-* Deployment instructions
+## Deploy to Railway
 
-* ...
+1. Create a Railway project and link this repo.
+2. Add the Postgres plugin — `DATABASE_URL` is injected automatically.
+3. Set `SECRET_KEY_BASE` (generate with `bin/rails secret`).
+4. Railway reads `railway.json` — builds via Dockerfile and runs `db:prepare && db:seed` before starting the server.
+5. Visit the generated URL; log in with any demo account.
+
+## Known limitations
+
+- No email delivery (no SMTP). No password reset; forgotten passwords require a new account.
+- Invitations are delivered manually — the homeowner copies the link after creating the invitation.
+- Images are external URLs (no uploads in this PoC).
+- No background jobs.
