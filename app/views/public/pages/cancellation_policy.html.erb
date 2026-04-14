@@ -1,30 +1,46 @@
-<section class="max-w-3xl mx-auto px-6 py-20">
-  <div class="text-center mb-12">
-    <h1 class="text-4xl font-semibold">Cancellation policy</h1>
-    <p class="mt-4 text-lg" style="color: var(--muted)">Guidelines for homeowners and guests.</p>
+<section class="max-w-3xl mx-auto px-6 py-24">
+  <div class="text-center mb-16">
+    <h1 class="text-4xl font-bold mb-4" style="color: var(--text-heading); font-family: var(--font-heading);">Cancellation Policy</h1>
+    <p class="text-lg" style="color: var(--text-secondary);">Guidelines for homeowners and guests</p>
   </div>
 
-  <div class="p-8 rounded border mb-8" style="border-color: var(--border)">
-    <h2 class="text-2xl font-semibold mb-4">For guests</h2>
-    <ul class="space-y-3" style="color: var(--muted)">
-      <li><strong>7+ days before check-in:</strong> Full flexibility to cancel or modify dates. Communicate directly with your host.</li>
-      <li><strong>3-6 days before check-in:</strong> Please inform your host as soon as possible. Any agreed-upon fees are at the host's discretion.</li>
-      <li><strong>Less than 3 days before check-in:</strong> Late cancellation. Please discuss with your host regarding any fees already incurred.</li>
-    </ul>
-    <p class="mt-6 text-sm" style="color: var(--muted)">
-      HomeCircle is a private platform for friends and family. Your host is being generous in sharing their home — please be respectful of their time and preparation.
-    </p>
-  </div>
+  <div class="rounded-xl border p-10"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <h2 class="text-2xl font-semibold mb-6" style="color: var(--text-heading);">For Guests</h2>
+    <div class="p-6 rounded-lg mb-6 space-y-4" style="background: var(--bg-page);">
+      <h3 class="font-semibold text-lg" style="color: var(--text-heading);">Standard Cancellation</h3>
+      <% [
+        { bold: "7+ days before check-in:", text: "Full flexibility to cancel or modify dates. Communicate directly with your host." },
+        { bold: "3-6 days before check-in:", text: "Please inform your host as soon as possible. Any agreed-upon fees are at the host's discretion." },
+        { bold: "Less than 3 days before check-in:", text: "Late cancellation. Please discuss with your host regarding any fees already incurred." }
+      ].each do |item| %>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          <strong style="color: var(--text-primary);"><%= item[:bold] %></strong> <%= item[:text] %>
+        </p>
+      <% end %>
+    </div>
+    <div class="p-5 border-2 rounded-lg mb-12" style="border-color: #fcd34d; background: #fffbeb;">
+      <h4 class="font-semibold mb-2" style="color: #92400e;">Important Note for Guests</h4>
+      <p class="text-sm" style="color: #b45309;">
+        HomeCircle is a private platform for friends and family. Your host is being generous in sharing their home. Please be respectful of their time, preparation, and any costs they may have incurred.
+      </p>
+    </div>
 
-  <div class="p-8 rounded border" style="border-color: var(--border)">
-    <h2 class="text-2xl font-semibold mb-4">For homeowners</h2>
-    <ul class="space-y-3" style="color: var(--muted)">
-      <li>Set your own cancellation terms when sending invitations.</li>
-      <li>Cancel or modify guest reservations if personal circumstances change.</li>
-      <li>Communicate directly with guests to find mutually agreeable solutions.</li>
-    </ul>
-    <p class="mt-6 text-sm" style="color: var(--muted)">
-      Notify guests as early as possible when plans change. Offer alternative dates when available, and document agreements within the platform.
-    </p>
+    <h2 class="text-2xl font-semibold mb-6" style="color: var(--text-heading);">For Homeowners</h2>
+    <div class="p-6 rounded-lg mb-6" style="background: var(--bg-page);">
+      <h3 class="font-semibold text-lg mb-4" style="color: var(--text-heading);">Your Flexibility</h3>
+      <ul class="space-y-3 text-sm" style="color: var(--text-secondary);">
+        <li>Set your own cancellation terms when sending invitations</li>
+        <li>Cancel or modify guest reservations if personal circumstances change</li>
+        <li>Communicate directly with guests to find mutually agreeable solutions</li>
+      </ul>
+    </div>
+    <div class="p-5 border-2 rounded-lg"
+         style="background: var(--bg-accent); border-color: var(--color-accent-light);">
+      <h4 class="font-semibold mb-2" style="color: var(--text-heading);">Recommended Best Practices</h4>
+      <p class="text-sm" style="color: var(--text-secondary);">
+        Notify guests as early as possible when plans change. Offer alternative dates when available. Document agreements within the platform for clarity.
+      </p>
+    </div>
   </div>
 </section>

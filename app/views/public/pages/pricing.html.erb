@@ -1,35 +1,115 @@
-<section class="max-w-4xl mx-auto px-6 py-20">
-  <div class="text-center mb-12">
-    <h1 class="text-4xl font-semibold">Simple, transparent pricing</h1>
-    <p class="mt-4 text-lg" style="color: var(--muted)">One annual subscription. Everything included. Guests never pay.</p>
+<section class="max-w-4xl mx-auto px-6 py-24">
+  <div class="text-center mb-16">
+    <h1 class="text-4xl font-bold mb-4" style="color: var(--text-heading); font-family: var(--font-heading);">Simple, Transparent Pricing</h1>
+    <p class="text-lg" style="color: var(--text-secondary);">One annual subscription. Everything included.</p>
   </div>
 
-  <div class="grid md:grid-cols-2 gap-6 mb-12">
-    <div class="p-8 rounded border text-center" style="border-color: var(--border)">
-      <h3 class="text-xl font-semibold mb-2">First home</h3>
-      <p class="text-4xl font-bold my-4">$625</p>
-      <p style="color: var(--muted)">per year (about $52/month)</p>
+  <div class="grid md:grid-cols-2 gap-6 mb-16">
+    <div class="p-8 rounded-xl text-center border-2"
+         style="background: var(--bg-surface); border-color: var(--text-primary);">
+      <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-heading);">First Home</h3>
+      <p class="text-5xl font-bold my-6" style="color: var(--text-heading);">$625</p>
+      <p style="color: var(--text-secondary);">per year</p>
+      <p class="text-sm mt-2" style="color: var(--text-secondary);">Approximately $52/month</p>
     </div>
-    <div class="p-8 rounded border text-center" style="border-color: var(--border)">
-      <h3 class="text-xl font-semibold mb-2">Each additional home</h3>
-      <p class="text-4xl font-bold my-4">$300</p>
-      <p style="color: var(--muted)">per year (only $25/month)</p>
+    <div class="p-8 rounded-xl text-center border-2"
+         style="background: var(--bg-accent); border-color: var(--color-accent-light);">
+      <h3 class="text-2xl font-semibold mb-2" style="color: var(--text-heading);">Each Additional Home</h3>
+      <p class="text-5xl font-bold my-6" style="color: var(--color-accent);">$300</p>
+      <p style="color: var(--text-secondary);">per year</p>
+      <p class="text-sm mt-2" style="color: var(--text-secondary);">Only $25/month</p>
     </div>
   </div>
 
-  <div class="p-6 rounded border mb-12" style="border-color: var(--border)">
-    <h3 class="font-semibold mb-3">What's included</h3>
-    <ul class="space-y-1" style="color: var(--muted)">
-      <li>Complete property management per home</li>
-      <li>Unlimited guest invitations</li>
-      <li>Full management dashboard with calendar &amp; availability</li>
-      <li>Secure messaging and mobile access</li>
-      <li>Email &amp; chat support</li>
+  <% examples = [
+    { homes: "1 Home", calc: "", price: "$625/year" },
+    { homes: "2 Homes", calc: "$625 + $300", price: "$925/year" },
+    { homes: "3 Homes", calc: "$625 + $300 + $300", price: "$1,225/year" },
+    { homes: "5 Homes", calc: "$625 + ($300 x 4)", price: "$1,825/year" }
+  ] %>
+  <div class="rounded-xl border p-8 mb-16"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <h3 class="text-xl font-semibold mb-6 text-center" style="color: var(--text-heading);">Pricing Examples</h3>
+    <div class="space-y-3">
+      <% examples.each do |e| %>
+        <div class="flex items-center justify-between p-4 rounded-lg" style="background: var(--bg-page);">
+          <div>
+            <span class="font-semibold" style="color: var(--text-primary);"><%= e[:homes] %></span>
+            <% if e[:calc].present? %>
+              <span class="text-sm ml-2" style="color: var(--text-secondary);"><%= e[:calc] %></span>
+            <% end %>
+          </div>
+          <span class="font-semibold text-lg" style="color: var(--text-heading);"><%= e[:price] %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% included = [
+    "Complete property management per home",
+    "Unlimited guest invitations",
+    "Full management dashboard",
+    "Calendar and availability control",
+    "Secure messaging",
+    "Mobile access",
+    "Email & chat support"
+  ] %>
+  <div class="rounded-xl border p-8 mb-16"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <h3 class="text-xl font-semibold mb-6 text-center" style="color: var(--text-heading);">What's Included</h3>
+    <ul class="space-y-4">
+      <% included.each_with_index do |item, i| %>
+        <li class="flex items-center gap-3 text-sm pb-4 <%= 'border-b' unless i == included.size - 1 %>"
+            style="<%= 'border-color: var(--border-default);' unless i == included.size - 1 %> color: var(--text-primary);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+               style="color: #22c55e;">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <%= item %>
+        </li>
+      <% end %>
     </ul>
   </div>
 
-  <div class="text-center">
-    <%= link_to "Create account & subscribe", new_user_registration_path, class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
-    <p class="text-sm mt-3" style="color: var(--muted)">14-day money-back guarantee</p>
+  <div class="text-center mb-16">
+    <%= link_to "Create Account & Subscribe", new_user_registration_path,
+        class: "inline-flex items-center rounded-lg px-7 py-3 text-base font-medium",
+        style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+    <p class="text-sm mt-3" style="color: var(--text-secondary);">14-day money-back guarantee</p>
+  </div>
+
+  <% faqs = [
+    { q: "Can I cancel anytime?", a: "Yes. Your annual subscription is active for one year. You can choose not to renew at the end of your term." },
+    { q: "Do my guests pay?", a: "No, guests never pay to access the platform. You may choose to request optional fees (cleaning, HOA, etc.) but that's entirely your decision." },
+    { q: "Can I charge my guests?", a: "You can request optional contributions for cleaning, HOA fees, or other costs. This is coordinated between you and your guests." },
+    { q: "How many homes can I add?", a: "Your first home is $625/year. Each additional home is $300/year. Whether you have one vacation home or five, manage them all from one account." }
+  ] %>
+
+  <h3 class="text-2xl font-bold text-center mb-8" style="color: var(--text-heading);">Frequently Asked Questions</h3>
+  <div class="space-y-3" data-controller="accordion">
+    <% faqs.each_with_index do |faq, i| %>
+      <div class="rounded-xl border overflow-hidden"
+           style="background: var(--bg-surface); border-color: var(--border-default);">
+        <button type="button"
+                data-action="click->accordion#toggle"
+                data-index="<%= i %>"
+                class="w-full flex items-center justify-between p-5 text-left cursor-pointer">
+          <span class="font-semibold" style="color: var(--text-primary);"><%= faq[:q] %></span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               class="transition-transform"
+               data-accordion-target="icon" data-index="<%= i %>"
+               style="color: var(--text-secondary);">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm leading-relaxed"
+             data-accordion-target="panel" data-index="<%= i %>"
+             style="color: var(--text-secondary);">
+          <%= faq[:a] %>
+        </div>
+      </div>
+    <% end %>
   </div>
 </section>
