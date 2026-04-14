@@ -1,0 +1,7 @@
+<div class="flex items-center justify-between border-b p-3" style="border-color: var(--border)">
+  <span class="text-sm" style="color: var(--muted)">Signed in as <%= current_user&.email %></span>
+  <div class="flex items-center gap-3">
+    <button data-controller="theme" data-action="click->theme#toggle" class="rounded border px-3 py-1" style="border-color: var(--border)">Theme</button>
+    <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
+  </div>
+</div>

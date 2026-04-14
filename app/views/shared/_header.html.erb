@@ -1,0 +1,19 @@
+<header class="flex items-center justify-between border-b p-4" style="border-color: var(--border)">
+  <%= link_to "Home Sharing", root_path, class: "text-xl font-semibold" %>
+  <nav class="flex items-center gap-4 text-sm">
+    <%= link_to "How it works", how_it_works_path %>
+    <%= link_to "Pricing", pricing_path %>
+    <%= link_to "About", about_path %>
+    <button data-controller="theme" data-action="click->theme#toggle"
+            class="rounded border px-3 py-1" style="border-color: var(--border)">
+      Theme
+    </button>
+    <% if user_signed_in? %>
+      <%= link_to "Dashboard", current_user.homeowner? ? homeowner_root_path : guest_root_path %>
+      <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
+    <% else %>
+      <%= link_to "Sign in", new_user_session_path %>
+      <%= link_to "Sign up", new_user_registration_path, class: "rounded bg-[color:var(--accent)] px-3 py-1 text-[color:var(--accent-fg)]" %>
+    <% end %>
+  </nav>
+</header>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html data-theme="<%= current_theme %>">
+  <head>
+    <title>Dashboard · Home Sharing</title>
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", defer: true %>
+  </head>
+  <body class="min-h-screen">
+    <div class="flex">
+      <%= render "shared/sidebar" %>
+      <div class="flex-1">
+        <%= render "shared/topbar" %>
+        <main class="p-6">
+          <% if notice %><p class="mb-4 rounded bg-green-100 p-3 text-green-800"><%= notice %></p><% end %>
+          <% if alert %><p class="mb-4 rounded bg-red-100 p-3 text-red-800"><%= alert %></p><% end %>
+          <%= yield %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

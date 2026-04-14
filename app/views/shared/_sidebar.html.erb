@@ -1,0 +1,18 @@
+<aside class="min-h-screen w-56 border-r p-4" style="border-color: var(--border)">
+  <%= link_to "Home Sharing", root_path, class: "block text-lg font-semibold mb-6" %>
+  <% if current_user&.homeowner? && request.path.start_with?("/dashboard") %>
+    <nav class="space-y-2 text-sm">
+      <%= link_to "Overview",   homeowner_root_path,           class: "block" %>
+      <%= link_to "Properties", homeowner_properties_path,     class: "block" %>
+      <%= link_to "Bookings",   homeowner_bookings_path,       class: "block" %>
+      <%= link_to "Settings",   settings_path,                 class: "block" %>
+    </nav>
+  <% elsif current_user&.guest? && request.path.start_with?("/guest") %>
+    <nav class="space-y-2 text-sm">
+      <%= link_to "Overview", guest_root_path,           class: "block" %>
+      <%= link_to "Explore",  guest_explore_path,        class: "block" %>
+      <%= link_to "Bookings", guest_bookings_path,       class: "block" %>
+      <%= link_to "Settings", settings_path,             class: "block" %>
+    </nav>
+  <% end %>
+</aside>
