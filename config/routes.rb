@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users, controllers: { registrations: "registrations" }
+  devise_for :users, controllers: { registrations: "registrations", sessions: "sessions" }
 
   root "public/pages#landing"
   get "/how-it-works",        to: "public/pages#how_it_works",        as: :how_it_works
@@ -31,8 +31,8 @@ Rails.application.routes.draw do
     resources :bookings, only: [:index, :update]   # update = cancel
   end
 
-  # Temporary placeholder — will be properly implemented in Phase 7
-  get "/invitations/:token", to: "public/pages#landing", as: :invitation
+  get  "/invitations/:token",        to: "invitations#show",   as: :invitation
+  post "/invitations/:token/accept", to: "invitations#accept", as: :accept_invitation
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

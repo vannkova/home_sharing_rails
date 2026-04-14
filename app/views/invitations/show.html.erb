@@ -1,0 +1,13 @@
+<section class="mx-auto max-w-xl rounded border p-6" style="border-color: var(--border)">
+  <h1 class="text-2xl font-semibold">You've been invited</h1>
+  <p class="mt-2" style="color: var(--muted)"><%= @invitation.inviter.name %> is inviting you to stay at <strong><%= @invitation.property.name %></strong> in <%= @invitation.property.location %>.</p>
+  <% if @invitation.message.present? %><blockquote class="mt-4 border-l-4 pl-4"><%= @invitation.message %></blockquote><% end %>
+  <%= form_with url: accept_invitation_path(@invitation.token), method: :post, class: "mt-6 space-y-3" do %>
+    <div class="grid grid-cols-2 gap-3">
+      <label>Check-in <input type="date" name="check_in" value="<%= @invitation.from_date %>" class="mt-1 w-full rounded border p-2"></label>
+      <label>Check-out <input type="date" name="check_out" value="<%= @invitation.to_date %>" class="mt-1 w-full rounded border p-2"></label>
+    </div>
+    <label class="block">Guests <input type="number" name="guests" min="1" max="<%= @invitation.property.max_guests %>" value="1" class="mt-1 w-full rounded border p-2"></label>
+    <button class="rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]">Accept and book</button>
+  <% end %>
+</section>
