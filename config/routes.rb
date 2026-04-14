@@ -1,6 +1,12 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "registrations" }
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+
+  root "public/pages#landing"
+  get "/how-it-works",        to: "public/pages#how_it_works",        as: :how_it_works
+  get "/pricing",             to: "public/pages#pricing",             as: :pricing
+  get "/about",               to: "public/pages#about",               as: :about
+  get "/concierge",           to: "public/pages#concierge",           as: :concierge
+  get "/cancellation-policy", to: "public/pages#cancellation_policy", as: :cancellation_policy
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -9,7 +15,4 @@ Rails.application.routes.draw do
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

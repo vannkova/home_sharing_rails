@@ -1,0 +1,35 @@
+<section class="max-w-4xl mx-auto px-6 py-20">
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-semibold">Simple, transparent pricing</h1>
+    <p class="mt-4 text-lg" style="color: var(--muted)">One annual subscription. Everything included. Guests never pay.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 mb-12">
+    <div class="p-8 rounded border text-center" style="border-color: var(--border)">
+      <h3 class="text-xl font-semibold mb-2">First home</h3>
+      <p class="text-4xl font-bold my-4">$625</p>
+      <p style="color: var(--muted)">per year (about $52/month)</p>
+    </div>
+    <div class="p-8 rounded border text-center" style="border-color: var(--border)">
+      <h3 class="text-xl font-semibold mb-2">Each additional home</h3>
+      <p class="text-4xl font-bold my-4">$300</p>
+      <p style="color: var(--muted)">per year (only $25/month)</p>
+    </div>
+  </div>
+
+  <div class="p-6 rounded border mb-12" style="border-color: var(--border)">
+    <h3 class="font-semibold mb-3">What's included</h3>
+    <ul class="space-y-1" style="color: var(--muted)">
+      <li>Complete property management per home</li>
+      <li>Unlimited guest invitations</li>
+      <li>Full management dashboard with calendar &amp; availability</li>
+      <li>Secure messaging and mobile access</li>
+      <li>Email &amp; chat support</li>
+    </ul>
+  </div>
+
+  <div class="text-center">
+    <%= link_to "Create account & subscribe", new_user_registration_path, class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+    <p class="text-sm mt-3" style="color: var(--muted)">14-day money-back guarantee</p>
+  </div>
+</section>

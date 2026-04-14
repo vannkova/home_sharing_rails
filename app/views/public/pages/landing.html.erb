@@ -1,0 +1,32 @@
+<section class="py-24 text-center max-w-4xl mx-auto px-6">
+  <h1 class="text-5xl font-semibold tracking-tight">Share your home. On your terms.</h1>
+  <p class="mt-6 text-lg" style="color: var(--muted)">
+    A private platform for homeowners who share their homes with people they trust. No public listings, no strangers — just a better way to share your home with your circle.
+  </p>
+  <div class="mt-8 flex justify-center gap-3">
+    <%= link_to "Get started", new_user_registration_path, class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+    <%= link_to "How it works", how_it_works_path, class: "rounded border px-4 py-2", style: "border-color: var(--border)" %>
+  </div>
+</section>
+
+<section class="py-16 max-w-5xl mx-auto px-6">
+  <h2 class="text-3xl font-semibold text-center mb-10">Built for Trust</h2>
+  <div class="grid sm:grid-cols-2 gap-6">
+    <div class="p-6 rounded border" style="border-color: var(--border)">
+      <h3 class="font-semibold mb-2">Private &amp; invitation-only</h3>
+      <p style="color: var(--muted)">Only people you personally invite can access your home.</p>
+    </div>
+    <div class="p-6 rounded border" style="border-color: var(--border)">
+      <h3 class="font-semibold mb-2">You control everything</h3>
+      <p style="color: var(--muted)">Set your rules, choose your guests, manage availability.</p>
+    </div>
+    <div class="p-6 rounded border" style="border-color: var(--border)">
+      <h3 class="font-semibold mb-2">Not a marketplace</h3>
+      <p style="color: var(--muted)">A personal management tool for homes you already share.</p>
+    </div>
+    <div class="p-6 rounded border" style="border-color: var(--border)">
+      <h3 class="font-semibold mb-2">One place for everything</h3>
+      <p style="color: var(--muted)">Set up once. No more repeating house rules or access codes.</p>
+    </div>
+  </div>
+</section>
