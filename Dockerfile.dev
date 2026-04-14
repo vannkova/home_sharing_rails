@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1
+# Dev image for `docker compose up`. Code is bind-mounted from the host so edits
+# propagate live; gems and node_modules live on named volumes to survive restarts.
+
+ARG RUBY_VERSION=3.4.7
+FROM ruby:${RUBY_VERSION}-slim
+
+ENV BUNDLE_PATH=/bundle
+
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+        build-essential curl libpq-dev libyaml-dev git pkg-config \
+        postgresql-client ca-certificates gnupg tzdata \
+ && mkdir -p /etc/apt/keyrings \
+ && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+      | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+ && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" \
+      > /etc/apt/sources.list.d/nodesource.list \
+ && apt-get update && apt-get install -y --no-install-recommends nodejs \
+ && npm i -g yarn@1.22.22 \
+ && gem install foreman --no-document \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+COPY package.json yarn.lock ./
+RUN yarn install
+
+EXPOSE 3000
+CMD ["bin/dev"]
