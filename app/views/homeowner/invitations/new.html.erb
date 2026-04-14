@@ -1,0 +1,15 @@
+<h1 class="text-2xl font-semibold">Invite to <%= @property.name %></h1>
+
+<%= form_with model: @invitation, url: homeowner_property_invitations_path(@property), class: "mt-4 max-w-xl space-y-4" do |f| %>
+  <% if @invitation.errors.any? %>
+    <div class="rounded bg-red-100 p-3 text-red-800"><%= @invitation.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <div><%= f.label :guest_email %><%= f.email_field :guest_email, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :guest_name %><%= f.text_field :guest_name, class: "mt-1 w-full rounded border p-2" %></div>
+  <div class="grid grid-cols-2 gap-4">
+    <div><%= f.label :from_date %><%= f.date_field :from_date, class: "mt-1 w-full rounded border p-2" %></div>
+    <div><%= f.label :to_date %><%= f.date_field :to_date, class: "mt-1 w-full rounded border p-2" %></div>
+  </div>
+  <div><%= f.label :message %><%= f.text_area :message, rows: 3, class: "mt-1 w-full rounded border p-2" %></div>
+  <%= f.submit "Create invitation", class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+<% end %>
