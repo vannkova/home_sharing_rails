@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_14_133804) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_14_134054) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_14_133804) do
     t.index ["guest_id"], name: "index_bookings_on_guest_id"
     t.index ["invitation_id"], name: "index_bookings_on_invitation_id"
     t.index ["property_id"], name: "index_bookings_on_property_id"
+  end
+
+  create_table "invitations", force: :cascade do |t|
+    t.bigint "accepted_booking_id"
+    t.datetime "created_at", null: false
+    t.date "from_date", null: false
+    t.string "guest_email", null: false
+    t.string "guest_name"
+    t.bigint "inviter_id", null: false
+    t.text "message"
+    t.bigint "property_id", null: false
+    t.integer "status", default: 0, null: false
+    t.date "to_date", null: false
+    t.string "token", null: false
+    t.datetime "updated_at", null: false
+    t.index ["inviter_id"], name: "index_invitations_on_inviter_id"
+    t.index ["property_id"], name: "index_invitations_on_property_id"
+    t.index ["token"], name: "index_invitations_on_token", unique: true
   end
 
   create_table "properties", force: :cascade do |t|
@@ -80,8 +98,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_14_133804) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "bookings", "invitations"
   add_foreign_key "bookings", "properties"
   add_foreign_key "bookings", "users", column: "guest_id"
+  add_foreign_key "invitations", "properties"
+  add_foreign_key "invitations", "users", column: "inviter_id"
   add_foreign_key "properties", "users", column: "owner_id"
   add_foreign_key "service_contacts", "properties"
 end
