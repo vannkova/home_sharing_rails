@@ -1,0 +1,13 @@
+<h1 class="text-2xl font-semibold">Settings</h1>
+<%= form_with model: current_user, url: settings_path, method: :patch, class: "mt-4 max-w-xl space-y-4" do |f| %>
+  <% if current_user.errors.any? %>
+    <div class="rounded bg-red-100 p-3 text-red-800"><%= current_user.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <div><%= f.label :name %><%= f.text_field :name, class: "mt-1 w-full rounded border p-2" %></div>
+  <div><%= f.label :email %><%= f.email_field :email, class: "mt-1 w-full rounded border p-2" %></div>
+  <fieldset><legend class="font-semibold">Roles</legend>
+    <label class="mt-1 block"><%= f.check_box :homeowner %> Homeowner</label>
+    <label class="mt-1 block"><%= f.check_box :guest %> Guest</label>
+  </fieldset>
+  <%= f.submit "Save", class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+<% end %>
