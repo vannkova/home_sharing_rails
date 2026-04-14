@@ -22,6 +22,15 @@ Rails.application.routes.draw do
     resources :invitations, only: [:update]   # revoke
   end
 
+  namespace :guest do
+    root "dashboard#index"
+    get "/explore", to: "explore#index"
+    resources :properties, only: [:show] do
+      resources :bookings, only: [:new, :create]
+    end
+    resources :bookings, only: [:index, :update]   # update = cancel
+  end
+
   # Temporary placeholder — will be properly implemented in Phase 7
   get "/invitations/:token", to: "public/pages#landing", as: :invitation
 

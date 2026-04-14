@@ -1,0 +1,12 @@
+<h1 class="text-2xl font-semibold">Your stays</h1>
+<div class="mt-6 space-y-3">
+  <% @upcoming.each do |b| %>
+    <%= link_to guest_property_path(b.property), class: "block rounded border p-4", style: "border-color: var(--border)" do %>
+      <div class="font-semibold"><%= b.property.name %></div>
+      <div style="color: var(--muted)"><%= b.check_in %> → <%= b.check_out %></div>
+    <% end %>
+  <% end %>
+  <% if @upcoming.empty? %>
+    <p style="color: var(--muted)">No upcoming stays. <%= link_to "Explore properties", guest_explore_path, class: "underline" %>.</p>
+  <% end %>
+</div>
