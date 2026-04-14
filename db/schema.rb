@@ -10,9 +10,42 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_14_132212) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_14_133611) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "properties", force: :cascade do |t|
+    t.text "access_info"
+    t.text "amenities", default: [], array: true
+    t.integer "baths", default: 1, null: false
+    t.integer "beds", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.text "departure_instructions", default: [], array: true
+    t.text "description"
+    t.string "emergency_contact"
+    t.text "house_rules", default: [], array: true
+    t.string "image_url"
+    t.decimal "lat", precision: 10, scale: 6
+    t.decimal "lng", precision: 10, scale: 6
+    t.string "location", null: false
+    t.integer "max_guests", default: 2, null: false
+    t.string "name", null: false
+    t.bigint "owner_id", null: false
+    t.string "property_type", null: false
+    t.datetime "updated_at", null: false
+    t.string "wifi_password"
+    t.index ["owner_id"], name: "index_properties_on_owner_id"
+  end
+
+  create_table "service_contacts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.string "phone"
+    t.bigint "property_id", null: false
+    t.string "role"
+    t.datetime "updated_at", null: false
+    t.index ["property_id"], name: "index_service_contacts_on_property_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "avatar"
@@ -29,4 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_14_132212) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "properties", "users", column: "owner_id"
+  add_foreign_key "service_contacts", "properties"
 end
