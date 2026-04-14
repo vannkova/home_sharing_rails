@@ -1,39 +1,188 @@
-<div class="flex items-center justify-between">
-  <h1 class="text-2xl font-semibold"><%= @property.name %></h1>
-  <div class="flex gap-2">
-    <%= link_to "Invite a guest", new_homeowner_property_invitation_path(@property), class: "rounded bg-[color:var(--accent)] px-3 py-2 text-[color:var(--accent-fg)]" %>
-    <%= link_to "Edit", edit_homeowner_property_path(@property), class: "rounded border px-3 py-2", style: "border-color: var(--border)" %>
-    <%= button_to "Delete", homeowner_property_path(@property), method: :delete, data: { turbo_confirm: "Delete this property?" }, class: "rounded border px-3 py-2", style: "border-color: var(--border)" %>
+<%
+  bookings = @property.bookings.order(check_in: :asc)
+%>
+
+<%= link_to homeowner_properties_path,
+    class: "inline-flex items-center gap-1 text-sm mb-6",
+    style: "color: var(--text-secondary);" do %>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="19" y1="12" x2="5" y2="12"/>
+    <polyline points="12 19 5 12 12 5"/>
+  </svg>
+  Back to Properties
+<% end %>
+
+<div class="grid lg:grid-cols-2 gap-8 mb-8">
+  <% if @property.image_url.present? %>
+    <div class="h-80 rounded-xl overflow-hidden">
+      <img src="<%= @property.image_url %>" alt="<%= @property.name %>" class="w-full h-full object-cover">
+    </div>
+  <% end %>
+  <div>
+    <h1 class="text-3xl font-bold mb-2" style="color: var(--text-heading); font-family: var(--font-heading);"><%= @property.name %></h1>
+    <p class="flex items-center gap-1 mb-4" style="color: var(--text-secondary);">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <%= @property.location %>
+    </p>
+    <div class="flex gap-6 mb-6 text-sm" style="color: var(--text-secondary);">
+      <span class="flex items-center gap-1"><%= @property.beds %> beds</span>
+      <span class="flex items-center gap-1"><%= @property.baths %> baths</span>
+      <span class="flex items-center gap-1"><%= @property.max_guests %> max</span>
+    </div>
+    <p class="leading-relaxed mb-6" style="color: var(--text-secondary);"><%= @property.description %></p>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to new_homeowner_property_invitation_path(@property),
+          class: "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium",
+          style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="8.5" cy="7" r="4"/>
+          <line x1="20" y1="8" x2="20" y2="14"/>
+          <line x1="23" y1="11" x2="17" y2="11"/>
+        </svg>
+        Invite Guest
+      <% end %>
+      <%= link_to "Edit", edit_homeowner_property_path(@property),
+          class: "inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium border",
+          style: "border-color: var(--border-default); color: var(--text-primary);" %>
+      <%= button_to "Delete", homeowner_property_path(@property), method: :delete,
+          data: { turbo_confirm: "Delete this property?" },
+          class: "inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium border",
+          style: "border-color: var(--border-default); color: var(--text-primary); background: transparent;" %>
+    </div>
   </div>
 </div>
-<% if @property.image_url.present? %><img src="<%= @property.image_url %>" class="mt-4 h-72 w-full object-cover rounded"><% end %>
-<p class="mt-4"><%= @property.description %></p>
 
-<div class="mt-6 grid grid-cols-2 gap-6">
-  <section>
-    <h2 class="font-semibold">Amenities</h2>
-    <ul class="mt-2 text-sm" style="color: var(--muted)">
-      <% @property.amenities.each do |a| %><li>• <%= a %></li><% end %>
-    </ul>
-  </section>
-  <section>
-    <h2 class="font-semibold">House rules</h2>
-    <ul class="mt-2 text-sm" style="color: var(--muted)">
-      <% @property.house_rules.each do |r| %><li>• <%= r %></li><% end %>
-    </ul>
-  </section>
-  <section>
-    <h2 class="font-semibold">Access info</h2>
-    <p class="mt-2 text-sm"><%= @property.access_info %></p>
-    <p class="text-sm">WiFi: <%= @property.wifi_password %></p>
-    <p class="text-sm">Emergency: <%= @property.emergency_contact %></p>
-  </section>
-  <section>
-    <h2 class="font-semibold">Service contacts</h2>
-    <ul class="mt-2 text-sm">
-      <% @property.service_contacts.each do |sc| %>
-        <li><strong><%= sc.role %>:</strong> <%= sc.name %> — <%= sc.phone %></li>
+<div data-controller="tabs">
+  <div class="flex gap-0 border-b mb-6 overflow-x-auto" style="border-color: var(--border-default);">
+    <% %w[Details Guests HouseRules].each_with_index do |t, i| %>
+      <% label = (t == "HouseRules" ? "House Rules" : t) %>
+      <button type="button"
+              data-action="click->tabs#select"
+              data-tabs-target="tab"
+              data-tab="<%= t %>"
+              class="tabs-tab px-5 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer <%= i == 0 ? 'active' : '' %>">
+        <%= label %>
+      </button>
+    <% end %>
+  </div>
+
+  <div data-tabs-target="panel" data-tab="Details">
+    <div class="rounded-xl border p-6"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <% if @property.amenities.any? %>
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold mb-3" style="color: var(--text-heading);">Amenities</h3>
+          <div class="flex flex-wrap gap-2">
+            <% @property.amenities.each do |a| %>
+              <span class="px-3 py-1.5 rounded-lg text-sm"
+                    style="background: var(--bg-page); color: var(--text-primary);"><%= a %></span>
+            <% end %>
+          </div>
+        </div>
       <% end %>
-    </ul>
-  </section>
+      <% if @property.access_info.present? %>
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold mb-3" style="color: var(--text-heading);">Access Info</h3>
+          <p class="text-sm" style="color: var(--text-secondary);"><%= @property.access_info %></p>
+        </div>
+      <% end %>
+      <% if @property.wifi_password.present? %>
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold mb-3 flex items-center gap-2" style="color: var(--text-heading);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+            WiFi
+          </h3>
+          <p class="text-sm font-mono inline-block px-3 py-1.5 rounded"
+             style="background: var(--bg-page); color: var(--text-primary);"><%= @property.wifi_password %></p>
+        </div>
+      <% end %>
+      <% if @property.service_contacts.any? %>
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold mb-3 flex items-center gap-2" style="color: var(--text-heading);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Service Contacts
+          </h3>
+          <div class="space-y-2">
+            <% @property.service_contacts.each do |c| %>
+              <p class="text-sm" style="color: var(--text-secondary);"><%= c.role %>: <%= c.name %> — <%= c.phone %></p>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+      <% if @property.departure_instructions.any? %>
+        <div>
+          <h3 class="text-lg font-semibold mb-3" style="color: var(--text-heading);">Departure Instructions</h3>
+          <ul class="space-y-2">
+            <% @property.departure_instructions.each do |d| %>
+              <li class="text-sm flex items-start gap-2" style="color: var(--text-secondary);">
+                <span class="mt-0.5" style="color: #22c55e;">&#10003;</span><%= d %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div data-tabs-target="panel" data-tab="Guests" class="hidden">
+    <div class="rounded-xl border p-6"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <h3 class="text-lg font-semibold mb-4" style="color: var(--text-heading);">Guest Bookings</h3>
+      <% if bookings.empty? %>
+        <p class="text-sm" style="color: var(--text-secondary);">No bookings yet.</p>
+      <% else %>
+        <div class="space-y-3">
+          <% bookings.each do |b| %>
+            <div class="flex items-center justify-between p-4 rounded-lg" style="background: var(--bg-page);">
+              <div>
+                <p class="font-medium" style="color: var(--text-primary);"><%= b.guest.name %></p>
+                <p class="text-sm" style="color: var(--text-secondary);">
+                  <%= b.check_in %> to <%= b.check_out %> &middot; <%= b.guests %> guests
+                </p>
+              </div>
+              <%= render "shared/status_badge", status: b.status %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div data-tabs-target="panel" data-tab="HouseRules" class="hidden">
+    <div class="rounded-xl border p-6"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <h3 class="text-lg font-semibold mb-4" style="color: var(--text-heading);">House Rules</h3>
+      <% if @property.house_rules.any? %>
+        <ul class="space-y-3">
+          <% @property.house_rules.each_with_index do |r, i| %>
+            <li class="text-sm flex items-start gap-2 pb-3 <%= 'border-b' unless i == @property.house_rules.size - 1 %>"
+                style="color: var(--text-secondary); <%= 'border-color: var(--border-default);' unless i == @property.house_rules.size - 1 %>">
+              <span class="mt-0.5" style="color: #f59e0b;">&bull;</span><%= r %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm" style="color: var(--text-secondary);">No house rules set.</p>
+      <% end %>
+    </div>
+  </div>
 </div>
+
+<style>
+  .tabs-tab { border-color: transparent; color: var(--text-secondary); }
+  .tabs-tab.active { border-color: var(--color-accent); color: var(--text-primary); }
+</style>

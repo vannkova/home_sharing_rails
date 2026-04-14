@@ -1,5 +1,13 @@
-<h1 class="text-2xl font-semibold">Bookings</h1>
-<div class="mt-6 space-y-3">
-  <% @bookings.each do |b| %><%= render "row", booking: b %><% end %>
-  <% if @bookings.empty? %><p style="color: var(--muted)">No bookings yet.</p><% end %>
+<h1 class="text-2xl font-bold mb-8" style="color: var(--text-heading); font-family: var(--font-heading);">Bookings</h1>
+
+<div class="space-y-3">
+  <% @bookings.each do |b| %>
+    <%= render "row", booking: b %>
+  <% end %>
+  <% if @bookings.empty? %>
+    <div class="rounded-xl border p-12 text-center"
+         style="background: var(--bg-surface); border-color: var(--border-default);">
+      <p style="color: var(--text-secondary);">No bookings yet.</p>
+    </div>
+  <% end %>
 </div>

@@ -1,2 +1,15 @@
-<h1 class="text-2xl font-semibold">New property</h1>
-<div class="mt-4"><%= render "form", property: @property %></div>
+<div class="max-w-2xl mx-auto">
+  <%= link_to homeowner_properties_path,
+      class: "inline-flex items-center gap-1 text-sm mb-6",
+      style: "color: var(--text-secondary);" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Back to Properties
+  <% end %>
+  <h1 class="text-2xl font-bold mb-2" style="color: var(--text-heading); font-family: var(--font-heading);">Add New Property</h1>
+  <p class="text-sm mb-8" style="color: var(--text-secondary);">Fill in the details for your new home.</p>
+</div>
+
+<%= render "form", property: @property %>

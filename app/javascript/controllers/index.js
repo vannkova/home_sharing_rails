@@ -25,6 +25,9 @@ application.register("role-tabs", RoleTabsController)
 import SignupRoleController from "./signup_role_controller"
 application.register("signup-role", SignupRoleController)
 
+import TabsController from "./tabs_controller"
+application.register("tabs", TabsController)
+
 import ThemeController from "./theme_controller"
 application.register("theme", ThemeController)
 

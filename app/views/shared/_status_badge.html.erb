@@ -1,0 +1,14 @@
+<%# Usage: render "shared/status_badge", status: booking.status %>
+<%
+  colors = case status.to_s
+  when "confirmed" then { bg: "#dcfce7", fg: "#15803d" }
+  when "pending"   then { bg: "#fef3c7", fg: "#92400e" }
+  when "declined"  then { bg: "#fee2e2", fg: "#b91c1c" }
+  when "cancelled" then { bg: "#e5e7eb", fg: "#374151" }
+  else                  { bg: "#e5e7eb", fg: "#374151" }
+  end
+%>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium capitalize"
+      style="background: <%= colors[:bg] %>; color: <%= colors[:fg] %>;">
+  <%= status %>
+</span>

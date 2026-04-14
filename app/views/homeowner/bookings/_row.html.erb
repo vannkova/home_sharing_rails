@@ -1,14 +1,26 @@
-<div id="<%= dom_id(booking) %>" class="rounded border p-4 flex items-center justify-between" style="border-color: var(--border)">
+<div id="<%= dom_id(booking) %>"
+     class="rounded-xl border p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+     style="background: var(--bg-surface); border-color: var(--border-default);">
   <div>
-    <div class="font-semibold"><%= booking.property.name %></div>
-    <div style="color: var(--muted)"><%= booking.guest.name %> · <%= booking.check_in %> → <%= booking.check_out %> · <%= booking.guests %> guests</div>
-    <div class="text-xs uppercase tracking-wider"><%= booking.status %></div>
-    <% if booking.message.present? %><p class="mt-2 text-sm"><%= booking.message %></p><% end %>
+    <p class="font-medium" style="color: var(--text-primary);"><%= booking.guest.name %></p>
+    <p class="text-sm" style="color: var(--text-secondary);">
+      <%= booking.property.name %> &middot; <%= booking.check_in %> to <%= booking.check_out %> &middot; <%= booking.guests %> guests
+    </p>
+    <% if booking.message.present? %>
+      <p class="text-sm mt-1 italic" style="color: var(--text-secondary);">"<%= booking.message %>"</p>
+    <% end %>
   </div>
-  <% if booking.pending? %>
-    <div class="flex gap-2">
-      <%= button_to "Confirm", confirm_homeowner_booking_path(booking), method: :patch, class: "rounded bg-[color:var(--accent)] px-3 py-1 text-[color:var(--accent-fg)]" %>
-      <%= button_to "Decline", decline_homeowner_booking_path(booking), method: :patch, class: "rounded border px-3 py-1", style: "border-color: var(--border)" %>
-    </div>
-  <% end %>
+  <div class="flex items-center gap-3">
+    <%= render "shared/status_badge", status: booking.status %>
+    <% if booking.pending? %>
+      <div class="flex gap-2">
+        <%= button_to "Approve", confirm_homeowner_booking_path(booking), method: :patch,
+            class: "rounded-lg px-4 py-2 text-sm font-medium cursor-pointer",
+            style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+        <%= button_to "Decline", decline_homeowner_booking_path(booking), method: :patch,
+            class: "rounded-lg px-4 py-2 text-sm font-medium border cursor-pointer",
+            style: "border-color: var(--border-default); color: var(--text-primary); background: transparent;" %>
+      </div>
+    <% end %>
+  </div>
 </div>

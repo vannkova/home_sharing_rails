@@ -1,36 +1,114 @@
-<%= form_with model: [:homeowner, property], class: "space-y-4 max-w-2xl" do |f| %>
+<%
+  input_classes = "w-full px-4 py-3 rounded-lg text-sm border focus:outline-none"
+  input_style   = "background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);"
+  label_classes = "block text-sm font-medium mb-1.5"
+  label_style   = "color: var(--text-primary);"
+%>
+
+<%= form_with model: [:homeowner, property], class: "max-w-2xl space-y-5" do |f| %>
   <% if property.errors.any? %>
-    <div class="rounded bg-red-100 p-3 text-red-800">
-      <ul><% property.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul>
+    <div class="rounded-lg p-4" style="background: #fee2e2; color: #991b1b;">
+      <ul class="list-disc ml-5 text-sm">
+        <% property.errors.full_messages.each do |m| %><li><%= m %></li><% end %>
+      </ul>
     </div>
   <% end %>
 
-  <div><%= f.label :name %><%= f.text_field :name, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><%= f.label :location %><%= f.text_field :location, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><%= f.label :property_type, "Type" %><%= f.text_field :property_type, class: "mt-1 w-full rounded border p-2" %></div>
-  <div class="grid grid-cols-3 gap-4">
-    <div><%= f.label :beds %><%= f.number_field :beds, class: "mt-1 w-full rounded border p-2" %></div>
-    <div><%= f.label :baths %><%= f.number_field :baths, class: "mt-1 w-full rounded border p-2" %></div>
-    <div><%= f.label :max_guests, "Max guests" %><%= f.number_field :max_guests, class: "mt-1 w-full rounded border p-2" %></div>
+  <div class="rounded-xl border p-6 space-y-5"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <h2 class="text-lg font-semibold" style="color: var(--text-heading);">Basic Info</h2>
+    <div>
+      <%= f.label :name, "Property Name", class: label_classes, style: label_style %>
+      <%= f.text_field :name, class: input_classes, style: input_style, placeholder: "e.g. Mountain Cabin" %>
+    </div>
+    <div>
+      <%= f.label :location, "Address / Location", class: label_classes, style: label_style %>
+      <%= f.text_field :location, class: input_classes, style: input_style %>
+    </div>
+    <div>
+      <%= f.label :property_type, "Property Type", class: label_classes, style: label_style %>
+      <%= f.text_field :property_type, class: input_classes, style: input_style, placeholder: "House, Cabin, Apartment, Condo" %>
+    </div>
   </div>
-  <div><%= f.label :image_url, "Image URL" %><%= f.url_field :image_url, class: "mt-1 w-full rounded border p-2" %></div>
-  <div class="grid grid-cols-2 gap-4">
-    <div><%= f.label :lat %><%= f.number_field :lat, step: "any", class: "mt-1 w-full rounded border p-2" %></div>
-    <div><%= f.label :lng %><%= f.number_field :lng, step: "any", class: "mt-1 w-full rounded border p-2" %></div>
-  </div>
-  <div><%= f.label :description %><%= f.text_area :description, rows: 4, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><label>Amenities (comma-separated)
-    <input type="text" name="property[amenities_string]" value="<%= property.amenities.join(', ') %>" class="mt-1 w-full rounded border p-2">
-  </label></div>
-  <div><label>House rules (comma-separated)
-    <input type="text" name="property[house_rules_string]" value="<%= property.house_rules.join(', ') %>" class="mt-1 w-full rounded border p-2">
-  </label></div>
-  <div><label>Departure instructions (comma-separated)
-    <input type="text" name="property[departure_instructions_string]" value="<%= property.departure_instructions.join(', ') %>" class="mt-1 w-full rounded border p-2">
-  </label></div>
-  <div><%= f.label :access_info %><%= f.text_area :access_info, rows: 2, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><%= f.label :wifi_password %><%= f.text_field :wifi_password, class: "mt-1 w-full rounded border p-2" %></div>
-  <div><%= f.label :emergency_contact %><%= f.text_field :emergency_contact, class: "mt-1 w-full rounded border p-2" %></div>
 
-  <%= f.submit class: "rounded bg-[color:var(--accent)] px-4 py-2 text-[color:var(--accent-fg)]" %>
+  <div class="rounded-xl border p-6 space-y-5"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <h2 class="text-lg font-semibold" style="color: var(--text-heading);">Photos &amp; Details</h2>
+    <div>
+      <%= f.label :image_url, "Image URL", class: label_classes, style: label_style %>
+      <%= f.url_field :image_url, class: input_classes, style: input_style %>
+    </div>
+    <div class="grid grid-cols-3 gap-4">
+      <div>
+        <%= f.label :beds, class: label_classes, style: label_style %>
+        <%= f.number_field :beds, class: input_classes, style: input_style %>
+      </div>
+      <div>
+        <%= f.label :baths, class: label_classes, style: label_style %>
+        <%= f.number_field :baths, class: input_classes, style: input_style %>
+      </div>
+      <div>
+        <%= f.label :max_guests, "Max Guests", class: label_classes, style: label_style %>
+        <%= f.number_field :max_guests, class: input_classes, style: input_style %>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <%= f.label :lat, "Latitude", class: label_classes, style: label_style %>
+        <%= f.number_field :lat, step: "any", class: input_classes, style: input_style %>
+      </div>
+      <div>
+        <%= f.label :lng, "Longitude", class: label_classes, style: label_style %>
+        <%= f.number_field :lng, step: "any", class: input_classes, style: input_style %>
+      </div>
+    </div>
+    <div>
+      <%= f.label :description, class: label_classes, style: label_style %>
+      <%= f.text_area :description, rows: 4, class: "#{input_classes} resize-none", style: input_style, placeholder: "Describe your property..." %>
+    </div>
+    <div>
+      <label class="<%= label_classes %>" style="<%= label_style %>">Amenities (comma-separated)</label>
+      <input type="text" name="property[amenities_string]" value="<%= property.amenities.join(', ') %>"
+             class="<%= input_classes %>" style="<%= input_style %>"
+             placeholder="WiFi, Fireplace, Hot Tub, Kitchen, Parking">
+    </div>
+  </div>
+
+  <div class="rounded-xl border p-6 space-y-5"
+       style="background: var(--bg-surface); border-color: var(--border-default);">
+    <h2 class="text-lg font-semibold" style="color: var(--text-heading);">Rules &amp; Access</h2>
+    <div>
+      <label class="<%= label_classes %>" style="<%= label_style %>">House Rules (comma-separated)</label>
+      <input type="text" name="property[house_rules_string]" value="<%= property.house_rules.join(', ') %>"
+             class="<%= input_classes %>" style="<%= input_style %>"
+             placeholder="No smoking indoors, Quiet hours 10pm-8am, No pets">
+    </div>
+    <div>
+      <%= f.label :access_info, "Access Information", class: label_classes, style: label_style %>
+      <%= f.text_area :access_info, rows: 2, class: "#{input_classes} resize-none", style: input_style, placeholder: "Door codes, key locations, gate info..." %>
+    </div>
+    <div>
+      <%= f.label :wifi_password, "WiFi Password", class: label_classes, style: label_style %>
+      <%= f.text_field :wifi_password, class: input_classes, style: input_style %>
+    </div>
+    <div>
+      <%= f.label :emergency_contact, "Emergency Contact", class: label_classes, style: label_style %>
+      <%= f.text_field :emergency_contact, class: input_classes, style: input_style, placeholder: "Name and phone number" %>
+    </div>
+    <div>
+      <label class="<%= label_classes %>" style="<%= label_style %>">Departure Instructions (comma-separated)</label>
+      <input type="text" name="property[departure_instructions_string]" value="<%= property.departure_instructions.join(', ') %>"
+             class="<%= input_classes %>" style="<%= input_style %>"
+             placeholder="Strip all beds, Run dishwasher, Take out trash, Lock all doors">
+    </div>
+  </div>
+
+  <div class="flex justify-between">
+    <%= link_to "Cancel", homeowner_properties_path,
+        class: "inline-flex rounded-lg px-5 py-2.5 text-sm font-medium border",
+        style: "border-color: var(--border-default); color: var(--text-primary);" %>
+    <%= f.submit (property.persisted? ? "Save Changes" : "Create Property"),
+        class: "rounded-lg px-5 py-2.5 text-sm font-medium cursor-pointer",
+        style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+  </div>
 <% end %>

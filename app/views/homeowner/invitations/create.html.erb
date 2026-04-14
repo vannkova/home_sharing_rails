@@ -1,11 +1,44 @@
-<h1 class="text-2xl font-semibold">Invitation created</h1>
-<p class="mt-2" style="color: var(--muted)">Copy the link below and send it to <%= @invitation.guest_email %> via any channel.</p>
-<div class="mt-4 flex gap-2 items-center" data-controller="clipboard">
-  <input type="text" readonly value="<%= invitation_url(@invitation.token) %>"
-         data-clipboard-target="source"
-         class="flex-1 rounded border p-2">
-  <button data-action="click->clipboard#copy"
-          class="rounded bg-[color:var(--accent)] px-3 py-2 text-[color:var(--accent-fg)]">Copy</button>
-  <span data-clipboard-target="status" class="text-sm" style="color: var(--muted)"></span>
+<div class="max-w-lg mx-auto text-center">
+  <div class="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center"
+       style="background: #dcfce7;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+         style="color: #15803d;">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+      <polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+  </div>
+
+  <h1 class="text-2xl font-bold mb-2" style="color: var(--text-heading); font-family: var(--font-heading);">Invitation Created</h1>
+  <p class="mb-8" style="color: var(--text-secondary);">
+    Copy the link below and send it to <strong style="color: var(--text-primary);"><%= @invitation.guest_email %></strong> via any channel.
+  </p>
+
+  <div class="rounded-xl border p-5 mb-8"
+       style="background: var(--bg-surface); border-color: var(--border-default);"
+       data-controller="clipboard">
+    <label class="block text-sm font-medium mb-2 text-left" style="color: var(--text-primary);">Invitation link</label>
+    <div class="flex gap-2">
+      <input type="text" readonly value="<%= invitation_url(@invitation.token) %>"
+             data-clipboard-target="source"
+             class="flex-1 px-4 py-2.5 rounded-lg text-sm border"
+             style="background: var(--bg-input); color: var(--text-primary); border-color: var(--border-default);">
+      <button type="button"
+              data-action="click->clipboard#copy"
+              class="rounded-lg px-5 py-2.5 text-sm font-medium cursor-pointer"
+              style="background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);">
+        Copy
+      </button>
+    </div>
+    <span data-clipboard-target="status" class="block mt-2 text-xs text-left" style="color: var(--text-secondary);"></span>
+  </div>
+
+  <div class="flex gap-3 justify-center">
+    <%= link_to "Back to Property", homeowner_property_path(@invitation.property),
+        class: "inline-flex rounded-lg px-5 py-2.5 text-sm font-medium border",
+        style: "border-color: var(--border-default); color: var(--text-primary);" %>
+    <%= link_to "Send Another", new_homeowner_property_invitation_path(@invitation.property),
+        class: "inline-flex rounded-lg px-5 py-2.5 text-sm font-medium",
+        style: "background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);" %>
+  </div>
 </div>
-<p class="mt-6"><%= link_to "Back to property", homeowner_property_path(@invitation.property), class: "underline" %></p>
