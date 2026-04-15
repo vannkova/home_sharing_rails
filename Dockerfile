@@ -46,5 +46,4 @@ COPY --from=build --chown=rails:rails /app /app
 COPY --from=build --chown=rails:rails /bundle /bundle
 
 EXPOSE 3000
-ENTRYPOINT ["bundle", "exec"]
-CMD ["rails", "server", "-b", "0.0.0.0", "-p", "3000"]
+ENTRYPOINT ["bin/docker-entrypoint.sh"]
