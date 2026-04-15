@@ -34,7 +34,7 @@ gem "thruster", require: false
 gem "devise", "~> 4.9"
 
 group :development, :test do
-  gem "rspec-rails", "~> 7.0"
+  gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails", "~> 6.4"
   gem "database_cleaner-active_record", "~> 2.2"
 
