@@ -31,7 +31,7 @@ gem "bootsnap", require: false
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 group :development, :test do
   gem "rspec-rails", "~> 7.0"
